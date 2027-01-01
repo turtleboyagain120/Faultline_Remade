@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FAULTLINE: REMADE v1.0.0 — 3D build: Skyway Runner and Skyway Parkour on PlayCanvas Engine 1.77.0 + WebGL2. Free, offline-capable and open source.">
+<title>FAULTLINE: REMADE — v1.0.0 (3D)</title>
+<link rel="icon" type="image/png" href="assets/textures/icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>window.FAULTLINE = { build: "3d" };</script>
+<!-- Glitchless: performance, errors and gameplay telemetry. Kept as a plain script tag so a blocked or offline
+     load never stops the game. The client token is public and write-only. -->
+<script src="https://cdn.jsdelivr.net/npm/glitchless@0.9.4/dist/glitchless.js"></script>
+<script>
+  window.__glitchless = window.Glitchless ? window.Glitchless.init({
+    service: "faultline-remade",
+    version: "1.0.0",
+    env: /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname) ? "dev" : "prod",
+    intake: "https://api.glitchless.gg",
+    clientToken: "gl_pub_0aSOkn0Qc1Vwu4CEXW-tVXXU",
+    privacy: "anonymous",
+    sessionType: new URLSearchParams(location.search).has("autoplay") ? "synthetic" : "user",
+    properties: { build: "3d" },
+    bugReports: {
+      hotkey: "F8",
+      onOpen: () => { const g = window.FAULTLINE?.game3d; const fps = window.FAULTLINE?.fps3d; if (g && (g.state.running || (fps && fps.running)) && !g.state.paused) g.pause3d(); },
+      onClose: () => { const g = window.FAULTLINE?.game3d; if (g && g.state.paused) g.resume3d(); }
+    }
+  }) : null;
+</script>
+</head>
+<body class="build-3d">
+
+<!-- ============ Confirmation gate: silent animated warning, blocks all boot/audio until clicked ============ -->
+<div id="confirmGate" class="confirm-gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <canvas id="gateCanvas" width="960" height="540" aria-hidden="true"></canvas>
+  <div class="gate-inner">
+    <div class="gate-kicker">FAULTLINE: REMADE · 3D BUILD · STARTUP NOTICE</div>
+    <h1 id="gateTitle" class="gate-title">READ THIS BEFORE YOU ENTER</h1>
+    <ul class="gate-list">
+      <li><b>PHOTOSENSITIVITY / FLASHING LIGHTS WARNING.</b> This 3D build has flashing lights, fast motion, screen shake, muzzle flashes and loud sounds. A small number of people can get seizures, blackouts or dizziness from flashing lights. <b>Step away at once</b> if you feel dizzy, sick, have eye pain, a headache or feel disoriented. Do not play if you have epilepsy, a seizure disorder, panic attacks or any similar condition unless a doctor says it is safe.</li>
+      <li><b>SILENT START.</b> This screen makes no sound. All music and sound effects start only after you press the button below.</li>
+      <li><b>ACTION VIOLENCE AND BLOOD.</b> Stylized combat and blood. Blood realism can be changed to 13+, 16+ or 18+ in Settings.</li>
+      <li><b>BY PRESSING “I CONFIRM”</b> you say that you are fit to play and that you take full responsibility for your own health while playing.</li>
+    </ul>
+    <button type="button" id="confirmBtn" class="menu-btn primary gate-btn">I CONFIRM — START THE GAME</button>
+    <div class="gate-foot dim">The game does not start and makes no sound until you confirm.</div>
+  </div>
+</div>
+
+<!-- ============ Boot / loading ============ -->
+<div id="bootLoading" class="screen">
+  <div class="boot-inner">
+    <div class="boot-logo" aria-hidden="true">FAULTLINE</div>
+    <div class="boot-sub">R E M A D E &nbsp;·&nbsp; V 2 &nbsp;I N T E G R A T I O N &nbsp;·&nbsp; 3 D</div>
+    <div class="boot-bar-wrap"><div id="bootProgressBar"></div></div>
+    <div id="bootProgressText" class="boot-status">initializing…</div>
+    <div id="bootTip" class="boot-tip dim"></div>
+    <div id="bootFileNotice" class="boot-notice hidden"></div>
+  </div>
+</div>
+
+<!-- ============ 3D menu ============ -->
+<div id="menuScreen" class="screen hidden">
+  <div class="menu-inner">
+    <div class="boot-logo" style="font-size:clamp(30px,6vw,46px)">FAULTLINE</div>
+    <div class="menu-version" id="menuVersion"></div>
+    <div class="menu-publisher" id="menuPublisher">TURTLEBOYAGAIN120</div>
+    <div class="mode-cards">
+      <button type="button" class="mode-card" id="btnRunner">
+        <h3>SKYWAY RUNNER</h3>
+        <p>Full 3D rooftop run. Jump, dash and shoot past guards and the twin. F / right-click: punch (stagger enemies). E: takedown, only on a staggered enemy.</p>
+      </button>
+      <button type="button" class="mode-card" id="btnFps">
+        <h3>SKYWAY PARKOUR</h3>
+        <p>Third-person parkour platformer with 5 stages and 3D-only moves: wall-run, wall-kick, double jump, air dash, slide, mantle, boost pads and crumbling floors. Pick a stage below.</p>
+      </button>
+    </div>
+    <div class="pk-stages">
+      <div class="pk-stages-head">SKYWAY PARKOUR STAGES <span id="pkStagesNote" class="pk-stages-note">BEAT STORY MODE TO UNLOCK 2 BONUS STAGES</span></div>
+      <div class="pk-stages-row" id="pkStages"></div>
+    </div>
+    <nav class="menu-buttons compact">
+      <a class="menu-btn pc-req-link" id="btnPcReq3d" href="pc-requirements.html" title="Standalone PC Requirements and Performance Warning page">PC REQUIREMENTS &amp; PERFORMANCE WARNING</a>
+      <button type="button" class="menu-btn" id="btnSettings3d">SETTINGS</button>
+      <button type="button" class="menu-btn" id="btnRecords3d">RECORDS</button>
+      <a class="menu-btn" id="btnOnline3d" href="online.html" title="ONLINE 1V1 - no account. Direct WebRTC, encrypted MQTT relay fallback, state-hash cross-check.">ONLINE 1V1</a>
+      <a class="menu-btn" id="btnAnimLab3d" href="index.html?animlab=1" title="Open the shared Animation Lab (procedural clips, physics rig, 2D + 3D preview)">ANIMATION LAB</a>
+      <button type="button" class="menu-btn" id="btnDiagnostics">DIAGNOSTICS <span class="diag-badge hidden" aria-live="polite">0</span></button>
+      <button type="button" class="menu-btn" id="btn2D" title="Switch to the 2D build (AI mode, campaign, experimental lab)">2D MODE</button>
+      <button type="button" class="menu-btn danger" id="btnResetProgress3d" title="Erase ALL progress (XP, STORY MODE, unlocks, SHOP items, records) and start again from zero. A recovery save is made first so you can undo it.">RESET ALL PROGRESS</button>
+    </nav>
+    <p class="menu-hint dim">Same settings, saves and records in both builds. Beat STORY MODE (2D build) to open the 2 bonus parkour stages. AI mode and the experimental lab live in the 2D build.</p>
+    <div id="menuHint" class="menu-hint dim" hidden></div>
+  </div>
+</div>
+
+<!-- ============ Game stage ============ -->
+<!-- SKYWAY PARKOUR: #hud is reused - FLOW meter = #hpBar, stage = #loopText, timer = #ammoText, shards = #weaponText, score = #scoreText, hint = #fpsHint -->
+<div id="gameStage" class="hidden">
+  <canvas id="glCanvas"></canvas>
+  <!-- BLACKOUT wave darkness: lit view cone with the torch on, pitch dark with it off -->
+  <div id="darkOverlay" class="dark-overlay hidden"></div>
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-vitals">
+        <div class="hud-label">HP</div>
+        <div class="bar"><div id="hpBar"></div></div>
+      </div>
+      <div class="hud-center">
+        <div id="loopText">WAVE 1</div>
+        <div id="modeLine" class="dim"></div>
+      </div>
+      <div class="hud-right">
+        <div id="scoreText">0</div>
+        <div id="comboText" class="dim"></div>
+        <div id="ammoText">30/90</div>
+        <div id="weaponText">RIFLE</div>
+        <div id="hotbar" class="hotbar"></div>
+        <div id="powerBelt" class="power-belt" aria-live="polite"></div>
+      </div>
+    </div>
+    <div id="fpsHint" class="fps-hint hidden"></div>
+    <!-- parkour: hint line is #fpsHint; HUD label becomes FLOW and #hpBar becomes the flow meter -->
+    <div id="bossHud" class="hidden">
+      <div class="boss-name" id="bossName">EVIL TWIN</div>
+      <div class="bar boss"><div id="bossBar"></div></div>
+    </div>
+    <div id="fpsReadout" class="fps hidden">-- fps</div>
+  </div>
+</div>
+
+<!-- ============ Pause (in-game overlay) ============ -->
+<div id="pauseMenu" class="screen hidden">
+  <div class="panel pause-panel">
+    <h2 class="panel-title">PAUSED</h2>
+    <nav class="menu-buttons compact">
+      <button type="button" class="menu-btn primary" id="btnResume">RESUME</button>
+      <button type="button" class="menu-btn" id="btnPauseRestart">RESTART</button>
+      <button type="button" class="menu-btn" id="btnPauseSettings">SETTINGS</button>
+      <button type="button" class="menu-btn" id="btnPauseReport">REPORT A BUG (F8)</button>
+      <button type="button" class="menu-btn" id="btnQuitToMenu">EXIT TO MENU</button>
+    </nav>
+    <p class="menu-hint dim">Esc resumes. Click the canvas in SKYWAY PARKOUR to re-capture the mouse.</p>
+  </div>
+</div>
+
+<!-- ============ Death ============ -->
+<div id="deathScreen" class="screen hidden">
+  <div class="panel death-panel">
+    <h2 class="panel-title danger">RUN OVER</h2>
+    <div id="deathStats" class="death-stats"></div>
+    <nav class="menu-buttons compact">
+      <button type="button" class="menu-btn primary" id="btnRetry">RETRY</button>
+      <button type="button" class="menu-btn" id="btnDeathMenu">3D MENU</button>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ Parkour stage / course clear ============ -->
+<div id="parkourClear" class="screen hidden">
+  <div class="panel death-panel">
+    <h2 class="panel-title good" id="parkourClearTitle">STAGE CLEAR</h2>
+    <div id="parkourClearStats" class="death-stats"></div>
+    <nav class="menu-buttons compact">
+      <button type="button" class="menu-btn primary" id="btnParkourNext">NEXT STAGE</button>
+      <button type="button" class="menu-btn" id="btnParkourMenu">3D MENU</button>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ Settings (3D scopes) ============ -->
+<div id="settingsScreen" class="screen hidden">
+  <div class="panel settings-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">SETTINGS</h2>
+      <button type="button" class="panel-close" id="btnSettingsClose3d">CLOSE</button>
+    </div>
+    <div id="settingsBody3d" class="settings-body"></div>
+    <p class="menu-hint dim">Shared with the 2D build's store - quality, frame limit, volume and controls apply everywhere; FOV and camera are 3D-only.</p>
+  </div>
+</div>
+
+<!-- ============ Records ============ -->
+<div id="recordsScreen" class="screen hidden">
+  <div class="panel records-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">3D RECORDS</h2>
+      <button type="button" class="panel-close" id="btnRecordsClose3d">← MENU</button>
+    </div>
+    <div id="recordsBody3d" class="records-body"></div>
+  </div>
+</div>
+
+<!-- ============ Diagnostics (shared panel) ============ -->
+<div id="diagnosticsOverlay" class="screen hidden">
+  <div class="panel diag-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">DIAGNOSTICS</h2>
+      <button type="button" class="panel-close" id="btnDiagClose">CLOSE</button>
+    </div>
+    <div class="diag-tabs" id="diagTabs"></div>
+    <div id="diagBody" class="diag-body"></div>
+  </div>
+</div>
+
+<!-- ============ WebGL failure ============ -->
+<div id="webglError" class="screen hidden">
+  <div class="modal-box">
+    <h3 class="modal-title">WEBGL UNAVAILABLE</h3>
+    <p class="modal-text">The 3D build needs WebGL (WebGL2 preferred, WebGL1 supported).
+      Try another browser or enable hardware acceleration. The 2D build
+      (<code>index.html</code>) needs no WebGL at all.</p>
+    <div class="modal-actions"><a class="menu-btn primary" href="index.html" style="text-align:center;text-decoration:none">PLAY THE 2D BUILD</a></div>
+  </div>
+</div>
+
+<div id="perfOverlay" class="hud-overlay hidden"></div>
+<div id="devOverlay" class="hud-overlay dev hidden"></div>
+<div id="toastHost" aria-live="polite"></div>
+
+<!-- ============ Reset all progress (warning + recovery save) ============ -->
+<div id="resetProgressModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resetProgressTitle">
+  <div class="modal-box reset-progress-box">
+    <h3 class="modal-title" id="resetProgressTitle">RESET ALL PROGRESS</h3>
+    <p class="modal-text"><b>WARNING:</b> This erases ALL progress: XP, STORY MODE, unlocks (EXPERIMENTS, EXTRAS, SPEEDRUN, SHOP), SHOP items, medals, records and saved checkpoints in both the 2D and 3D builds. Everything starts again from zero.</p>
+    <p class="modal-text" id="resetProgressWarn">This cannot be undone unless a recovery save is available.</p>
+    <p class="modal-text dim" id="resetProgressState"></p>
+    <p class="modal-text" id="resetProgressRecovery"></p>
+    <div class="reset-progress-actions">
+      <button type="button" class="menu-btn danger" id="btnResetProgressConfirm">YES - RESET EVERYTHING</button>
+      <button type="button" class="menu-btn" id="btnRecoveryRestore">RESTORE RECOVERY SAVE</button>
+      <button type="button" class="menu-btn primary" id="btnResetProgressCancel">CANCEL</button>
+    </div>
+    <p class="menu-hint" id="resetProgressResult" hidden></p>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/diagnostics.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/glmath.js"></script>
+<script src="js/hero3d.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/game3d.js"></script>
+<script src="js/fps3d.js"></script>
+<script src="js/ops.js"></script>
+</body>
+</html>

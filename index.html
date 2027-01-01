@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="FAULTLINE: REMADE v1.0.0 — the free 2D + 3D remake of the original Faultline rooftop momentum shooter. 10 story sessions, 15 weapons, the Evil Twin, 11 experiments, Speedrun, Online 1V1, Skyway Runner, Skyway Parkour and full touch controls.">
+<title>FAULTLINE: REMADE — v1.0.0</title>
+<link rel="icon" type="image/png" href="assets/textures/icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>window.FAULTLINE = { build: "2d" };</script>
+<!-- Glitchless: performance, errors and gameplay telemetry. Kept as a plain script tag so a blocked or offline
+     load never stops the game. The client token is public and write-only. -->
+<script src="https://cdn.jsdelivr.net/npm/glitchless@0.9.4/dist/glitchless.js"></script>
+<script>
+  (function () {
+    let pausedByReport = false;
+    window.__glitchless = window.Glitchless ? window.Glitchless.init({
+      service: "faultline-remade",
+      version: "1.0.0",
+      env: /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname) ? "dev" : "prod",
+      intake: "https://api.glitchless.gg",
+      clientToken: "gl_pub_0aSOkn0Qc1Vwu4CEXW-tVXXU",
+      privacy: "anonymous",
+      sessionType: new URLSearchParams(location.search).has("autoplay") ? "synthetic" : "user",
+      properties: { build: "2d" },
+      bugReports: {
+        hotkey: "F8",
+        onOpen: () => {
+          const g = window.FAULTLINE && window.FAULTLINE.game;
+          const pm = document.getElementById("pauseMenu");
+          if (g && g.state.running && !g.isPaused() && !g.state.dead) {
+            pausedByReport = true;
+            if (window.FAULTLINE.speedrun && window.FAULTLINE.speedrun.onPause) window.FAULTLINE.speedrun.onPause();
+            g.pause();
+            if (pm) pm.classList.remove("hidden");
+          }
+        },
+        onClose: () => {
+          if (!pausedByReport) return;
+          pausedByReport = false;
+          const pm = document.getElementById("pauseMenu");
+          if (pm) pm.classList.add("hidden");
+          const g = window.FAULTLINE && window.FAULTLINE.game;
+          if (g && g.state.running && !g.state.dead) {
+            g.resume();
+            if (window.FAULTLINE.speedrun && window.FAULTLINE.speedrun.onResume) window.FAULTLINE.speedrun.onResume();
+          }
+        }
+      }
+    }) : null;
+  })();
+</script>
+</head>
+<body>
+
+<!-- ============ Confirmation gate: silent animated warning, blocks all boot/audio until clicked ============ -->
+<div id="confirmGate" class="confirm-gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <canvas id="gateCanvas" width="960" height="540" aria-hidden="true"></canvas>
+  <div class="gate-inner">
+    <div class="gate-kicker">FAULTLINE: REMADE · STARTUP NOTICE</div>
+    <h1 id="gateTitle" class="gate-title">READ THIS BEFORE YOU ENTER</h1>
+    <ul class="gate-list">
+      <li><b>PHOTOSENSITIVITY / FLASHING LIGHTS WARNING.</b> This game has flashing lights, fast motion, screen shake, muzzle flashes and loud sounds. A small number of people can get seizures, blackouts or dizziness from flashing lights or patterns. <b>Step away at once</b> if you feel dizzy, sick, have eye pain, a headache or feel disoriented. Do not play if you have epilepsy, a seizure disorder, panic attacks or any similar condition unless a doctor says it is safe.</li>
+      <li><b>SILENT START.</b> This screen makes no sound. All music and sound effects start only after you press the button below.</li>
+      <li><b>ACTION VIOLENCE AND BLOOD.</b> Stylized combat and blood. Blood realism can be changed to 13+, 16+ or 18+ in Settings. The game also has a very bright strobe-free but intense neon palette.</li>
+      <li><b>BY PRESSING “I CONFIRM”</b> you say that you are fit to play and that you take full responsibility for your own health while playing.</li>
+    </ul>
+    <button type="button" id="confirmBtn" class="menu-btn primary gate-btn">I CONFIRM — START THE GAME</button>
+    <div class="gate-foot dim">The game does not start and makes no sound until you confirm.</div>
+  </div>
+</div>
+
+<!-- ============ Boot / loading screen ============ -->
+<div id="bootLoading" class="screen">
+  <div class="boot-inner">
+    <div class="boot-logo" aria-hidden="true">FAULTLINE</div>
+    <div class="boot-sub">R E M A D E &nbsp;·&nbsp; V 2 &nbsp;I N T E G R A T I O N</div>
+    <div class="boot-bar-wrap"><div id="bootProgressBar"></div></div>
+    <div id="bootProgressText" class="boot-status">initializing…</div>
+    <div id="bootTip" class="boot-tip dim"></div>
+    <div id="bootFileNotice" class="boot-notice hidden"></div>
+  </div>
+</div>
+
+<!-- ============ Intro cinematic ============ -->
+<div id="introScreen" class="screen hidden">
+  <canvas id="introCanvas" width="960" height="540"></canvas>
+  <div id="introText" class="intro-text"></div>
+  <div class="intro-skip dim">SPACE — skip</div>
+</div>
+
+<!-- ============ Main menu ============ -->
+<div id="menuScreen" class="screen hidden">
+  <canvas id="menuCanvas" width="960" height="540"></canvas>
+  <div class="menu-inner">
+    <img id="titleLogoImg" src="assets/textures/title_logo.png" alt="FAULTLINE: REMADE"
+         onerror="this.style.display='none'">
+    <div class="menu-version" id="menuVersion"></div>
+    <div class="menu-publisher" id="menuPublisher">TURTLEBOYAGAIN120</div>
+    <div class="menu-xp" id="menuXp">XP 0 / 20,000</div>
+    <div class="menu-quick">
+      <button type="button" class="menu-btn quick ai" id="btnAiPlay" title="Toggle AI mode for this session only. A page reload always returns to human play.">AI MODE: OFF</button>
+      <button type="button" class="menu-btn quick" id="btn3D" title="Switch to the playable 3D build (Skyway Runner + SKYWAY PARKOUR)">3D MODE</button>
+      <button type="button" class="menu-btn quick" id="btnExtras" data-feature="extras" title="Extra tools and extras. Unlocks when you beat STORY MODE">EXTRAS</button>
+    </div>
+    <section id="goalPanel" class="goal-panel" aria-label="Mission briefing">
+      <div class="goal-kicker">MISSION BRIEFING</div>
+      <p class="goal-lead">You are <b>XEN-7</b>, a hyper-advanced alien creature. Earth is overrun by hostile mercs and a rogue twin wearing your face. Drop in, fight the bad guys and save the day.</p>
+      <p class="goal-how"><b>HOW TO BEAT THE GAME:</b> cross the rooftops, survive every loop and defeat the <b>EVIL TWIN</b> boss at the end of each loop. Headshots, punches and heavy hits <b>stagger</b> enemies. When one is staggered, press <b>E</b> for a physics takedown (2D and the 3D Skyway Runner). Every new session and every higher blood mode (13+ / 16+ / 18+) adds enemy pressure and unlocks new tools. Optional: in the 3D Skyway Runner hold up to 3 weapons, scroll the wheel to switch slots, and press <b>E</b> on the ground to swap or drop a weapon. The 3D <b>SKYWAY PARKOUR</b> mode has five parkour courses (ROOFTOP RUN, CRANE YARD, NEON SPIRE, plus STORM GALLERY and ZERO-G KEEP which unlock after STORY MODE is beaten) with double jump, air dash, slide, wall-run, wall-jump and medals. Pick a stage from the 5-card picker on the 3D menu.</p>
+    </section>
+    <nav class="menu-buttons">
+      <button type="button" class="menu-btn primary" id="btnPlay">RUN THE CITY</button>
+      <a class="menu-btn online-btn" id="btnOnline" href="online.html" title="ONLINE 1V1 - no account. Direct WebRTC through PeerJS Cloud, encrypted EMQX/HiveMQ relay fallback, both browsers check every input and state hash.">ONLINE 1V1</a>
+      <button type="button" class="menu-btn story-mode" id="btnStory" title="STORY MODE - 10 sessions with lore, tips, tricks and mini lessons. Beat all 10 to unlock EXPERIMENTS and EXTRAS.">STORY MODE  ·  0/10</button>
+      <a class="menu-btn pc-req-link" id="btnPcReq" href="pc-requirements.html" title="Standalone PC Requirements and Performance Warning page (does not start a run)">PC REQUIREMENTS &amp; PERFORMANCE WARNING</a>
+      <button type="button" class="menu-btn speed" id="btnSpeedrun" data-feature="speedrun" title="SPEEDRUN - beat STORY MODE, then get past session 6 in a regular run">SPEEDRUN</button>
+      <button type="button" class="menu-btn" id="btnRestore">RESTORE RUN</button>
+      <button type="button" class="menu-btn accent" id="btnExperiments" data-feature="experiments" title="EXPERIMENTAL LAB - unlocks when you beat STORY MODE. 4 experiments open with the lab; 7 hidden extras open with SPEEDRUN and HARDCORE clears.">EXPERIMENTS</button>
+      <button type="button" class="menu-btn shop-btn-main" id="btnShop" data-feature="shop" title="XP SHOP - beat both HARDCORE SPEEDRUN sessions (2/2) to unlock">SHOP  ·  LOCKED</button>
+      <button type="button" class="menu-btn custom-roof" id="btnCustom" data-feature="customRoof" title="ULTIMATE CUSTOM ROOF - beat all 10 STORY MODE sessions and clear 5 SPEEDRUN sessions to unlock">ULTIMATE CUSTOM ROOF</button>
+      <button type="button" class="menu-btn" id="btnAnimLab">ANIMATION LAB</button>
+      <button type="button" class="menu-btn" id="btnSettings">SETTINGS</button>
+      <button type="button" class="menu-btn" id="btnRecords">RECORDS</button>
+      <button type="button" class="menu-btn" id="btnDiagnostics">DIAGNOSTICS <span class="diag-badge hidden" aria-live="polite">0</span></button>
+      <button type="button" class="menu-btn" id="btnCredits">CREDITS</button>
+      <button type="button" class="menu-btn danger" id="btnResetProgress" title="Erase ALL progress (XP, STORY MODE, unlocks, SHOP items, records) and start again from zero. A recovery save is made first so you can undo it.">RESET ALL PROGRESS</button>
+    </nav>
+    <div id="menuHint" class="menu-hint dim" hidden></div>
+  </div>
+</div>
+
+<!-- ============ Experiments (main-menu section) ============ -->
+<div id="experimentsScreen" class="screen hidden">
+  <div class="panel experiments-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">EXPERIMENTAL LAB</h2>
+      <button type="button" class="panel-close" id="btnExperimentsBack">← MENU</button>
+    </div>
+    <p class="menu-hint">Eleven rule-bent remixes of the run. Four open with the lab; seven hidden experiments open as you clear SPEEDRUN sessions (the coolest three need both HARDCORE sessions). Lab records are stored separately from the campaign.</p>
+    <div id="experimentGrid" class="experiment-grid"></div>
+    <div class="exp-system-wrap">
+      <h3 class="panel-title" style="font-size:15px;margin-top:18px">SYSTEM EXPERIMENTS</h3>
+      <p class="menu-hint dim">Global experimental switches. Every switch is OFF by default, persists in this browser, and is wired to a live game system. Unstable experiments may change balance or performance - restore defaults at any time.</p>
+      <div id="expToggles" class="exp-toggles"></div>
+      <div class="modal-actions" style="margin-top:10px">
+        <button type="button" class="diag-btn" id="expRestoreDefaults">RESTORE EXPERIMENT DEFAULTS (ALL OFF)</button>
+      </div>
+      <p class="menu-hint dim">Lab modes above launch on demand and never write campaign saves. System experiments stay disabled until you switch them on.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Speedrun mode ============ -->
+<div id="speedrunScreen" class="screen hidden">
+  <div class="panel speed-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">SPEEDRUN</h2>
+      <button type="button" class="panel-close" id="btnSpeedrunBack">← MENU</button>
+    </div>
+    <div id="speedrunBody" class="speed-body"></div>
+  </div>
+</div>
+
+<!-- Speedrun result -->
+<div id="speedResultScreen" class="screen hidden">
+  <div class="panel speed-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">SPEEDRUN RESULT</h2>
+      <button type="button" class="panel-close" id="speedResultClose">← SPEEDRUN MENU</button>
+    </div>
+    <div id="speedResultBody" class="speed-body"></div>
+  </div>
+</div>
+
+<!-- Experiment disclaimer (shown once per session before first launch) -->
+<div id="expDisclaimer" class="modal hidden">
+  <div class="modal-box">
+    <h3 class="modal-title">EXPERIMENTAL CONTENT</h3>
+    <p class="modal-text">These experiences are experiments. They may cause
+      <strong>performance drops, unusually high hardware usage, instability, or lag</strong>
+      on some machines, and their rules can change between releases.</p>
+    <p class="modal-text dim">Lab runs keep separate records and cannot touch your campaign save.
+      If an experiment crashes, the error is captured and you return to this menu — the stable
+      game keeps running.</p>
+    <div class="modal-actions">
+      <button type="button" class="menu-btn" id="expAckCancel">BACK</button>
+      <button type="button" class="menu-btn primary" id="expAckButton">I UNDERSTAND — SHOW THE LAB</button>
+    </div>
+  </div>
+</div>
+
+<!-- Experiment launch panel (risk line + start, per launch) -->
+<div id="expLaunchPanel" class="modal hidden">
+  <div class="modal-box">
+    <h3 class="modal-title" id="expLaunchTitle">MODE</h3>
+    <p class="modal-text" id="expLaunchDesc"></p>
+    <p class="modal-text warn">Experimental: performance drops, high hardware usage, instability or lag are possible.</p>
+    <div id="expLaunchSettings" class="exp-launch-settings"></div>
+    <div class="modal-actions">
+      <button type="button" class="menu-btn" id="expLaunchCancel">CANCEL</button>
+      <button type="button" class="menu-btn primary" id="expLaunchStart">START EXPERIMENT</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STORY MODE (2D only - animated briefing + 10 sessions) ============ -->
+<div id="storyScreen" class="screen hidden">
+  <div class="panel story-panel">
+    <div class="panel-head">
+      <h2 class="panel-title story-title-main">STORY MODE  ·  XEN-7: ORIGINS</h2>
+      <button type="button" class="panel-close" id="btnStoryBack">← MENU</button>
+    </div>
+    <p class="menu-hint">Ten sessions. Each one teaches a mini lesson with tips and tricks, tells how XEN-7 got an item, and ends when you defeat the <b>EVIL TWIN</b>. Beat all 10 to unlock EXPERIMENTS and EXTRAS (with the THREAT &amp; ARSENAL GUIDE: every enemy and every weapon explained), plus 2 bonus parkour stages (STORM GALLERY, ZERO-G KEEP) in the 3D build. The lab opens with 4 experiments and hides 7 extras: 4 more open after your first SPEEDRUN clear, and the coolest 3 after both HARDCORE sessions. Then clear 5 SPEEDRUN sessions to unlock the ULTIMATE CUSTOM ROOF, where you set every enemy from level 1 to 99 and higher levels raise the NIGHT PRESSURE. CREDITS and DIAGNOSTICS stay open from the start.</p>
+    <div class="story-wrap">
+      <div class="story-stage">
+        <canvas id="storyCanvas" width="640" height="360"></canvas>
+        <div class="story-caption"><div id="storyKicker" class="story-kicker"></div><div id="storyTitle" class="story-title"></div></div>
+      </div>
+      <div class="story-side">
+        <div id="storySessions" class="story-sessions"></div>
+        <div id="storyLesson" class="story-lesson"></div>
+        <div id="storyLore" class="story-lore"></div>
+        <div class="story-actions"><span id="storyProgress" class="story-progress"></span><button type="button" class="menu-btn primary" id="btnStoryStart">START SESSION</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Story clear / unlock celebration (animated 2D overlay) -->
+<div id="storyClear" class="modal hidden story-clear">
+  <div class="modal-box story-clear-box">
+    <canvas id="storyClearCanvas" width="640" height="220"></canvas>
+    <h3 class="modal-title" id="storyClearTitle">SESSION CLEAR</h3>
+    <div class="modal-text story-clear-text" id="storyClearText"></div>
+    <div class="modal-actions">
+      <button type="button" class="menu-btn" id="btnStoryClearMenu">MENU</button>
+      <button type="button" class="menu-btn primary" id="btnStoryNext">CONTINUE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SHOP (2D only - XP powerups, 20 items) ============ -->
+<div id="shopScreen" class="screen hidden">
+  <div class="panel shop-panel">
+    <div class="panel-head">
+      <h2 class="panel-title shop-title-main">XP SHOP  ·  20 POWERUPS</h2>
+      <button type="button" class="panel-close" id="btnShopBack">← MENU</button>
+    </div>
+    <div class="shop-top">
+      <div id="shopXp" class="shop-xp"></div>
+      <div class="shop-rules">Own up to 6 · equip up to 2 · 750+ XP each · items work for ONE run · unequipped items stay yours</div>
+    </div>
+    <div class="shop-wrap">
+      <div class="shop-left">
+        <div class="shop-preview"><canvas id="shopCanvas" width="360" height="240"></canvas><div id="shopInfo" class="shop-info"></div></div>
+        <div class="shop-load"><div class="shop-load-title">OWNED · <span id="shopOwned"></span></div><div class="shop-load-title">EQUIPPED FOR NEXT RUN · <span id="shopEquipped"></span></div><div id="shopMsg" class="shop-msg dim"></div></div>
+      </div>
+      <div id="shopBody" class="shop-body"><div id="shopGrid" class="shop-grid"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Settings (shared by menu + pause) ============ -->
+<div id="settingsScreen" class="screen hidden">
+  <div class="panel settings-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">SETTINGS</h2>
+      <button type="button" class="panel-close" id="btnSettingsClose">CLOSE</button>
+    </div>
+    <div class="settings-tabs" id="settingsTabs"></div>
+    <div id="settingsBody" class="settings-body"></div>
+    <p class="menu-hint dim" id="settingsHint"></p>
+  </div>
+</div>
+
+<!-- Keybind capture overlay -->
+<div id="keybindCapture" class="modal hidden">
+  <div class="modal-box">
+    <h3 class="modal-title" id="keybindLabel">PRESS A KEY</h3>
+    <p class="modal-text dim">Press the new key for this action, ESC to cancel.</p>
+  </div>
+</div>
+
+<!-- ============ Pause menu (in-game overlay, distinct from main menu) ============ -->
+<div id="pauseMenu" class="screen hidden">
+  <div class="panel pause-panel">
+    <h2 class="panel-title">PAUSED</h2>
+    <nav class="menu-buttons compact">
+      <button type="button" class="menu-btn primary" id="btnResume">RESUME</button>
+      <button type="button" class="menu-btn" id="btnPauseRestart">RESTART RUN</button>
+      <button type="button" class="menu-btn" id="btnPauseSettings">SETTINGS</button>
+      <button type="button" class="menu-btn" id="btnPauseDiagnostics">DIAGNOSTICS <span class="diag-badge hidden" aria-live="polite">0</span></button>
+      <button type="button" class="menu-btn" id="btnPauseReport">REPORT A BUG (F8)</button>
+      <button type="button" class="menu-btn" id="btnQuitToMenu">EXIT TO MENU</button>
+    </nav>
+    <p class="menu-hint dim">The run stays in memory — RESUME continues this session. Esc resumes.</p>
+  </div>
+</div>
+
+<!-- ============ Death screen ============ -->
+<div id="deathScreen" class="screen hidden">
+  <div class="panel death-panel">
+    <h2 class="panel-title danger">RUN OVER</h2>
+    <div id="deathStats" class="death-stats"></div>
+    <nav class="menu-buttons compact">
+      <button type="button" class="menu-btn primary" id="btnRetry">RUN AGAIN</button>
+      <button type="button" class="menu-btn" id="btnDeathMenu">MAIN MENU</button>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ Loop-clear intermission ============ -->
+<div id="intermission" class="screen hidden">
+  <div class="panel intermission-panel">
+    <h2 class="panel-title">LOOP CLEARED</h2>
+    <div id="intermissionStats" class="death-stats"></div>
+    <p class="menu-hint">The city rearranges. The twin learns. Everything you kept comes with you.</p>
+    <nav class="menu-buttons compact">
+      <button type="button" class="menu-btn primary" id="btnNextLoop">NEXT LOOP</button>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ Crash overlay ============ -->
+<div id="crashOverlay" class="screen hidden">
+  <div class="panel crash-panel">
+    <h2 class="panel-title danger">SOMETHING BROKE</h2>
+    <p class="modal-text" id="crashMessage">The frame was captured in the Diagnostics error log.</p>
+    <nav class="menu-buttons compact">
+      <button type="button" class="menu-btn primary" id="btnCrashRetry">TRY TO CONTINUE</button>
+      <button type="button" class="menu-btn" id="btnCrashDiagnostics">OPEN DIAGNOSTICS</button>
+      <button type="button" class="menu-btn" id="btnCrashMenu">MAIN MENU</button>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ Records / credits ============ -->
+<div id="recordsScreen" class="screen hidden">
+  <div class="panel records-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">RECORDS</h2>
+      <button type="button" class="panel-close" id="btnRecordsClose">← MENU</button>
+    </div>
+    <div id="recordsBody" class="records-body"></div>
+  </div>
+</div>
+
+<div id="creditsScreen" class="screen hidden">
+  <div class="panel credits-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">CREDITS</h2>
+      <button type="button" class="panel-close" id="btnCreditsClose">← MENU</button>
+    </div>
+    <div id="creditsBody" class="credits-body"></div>
+  </div>
+</div>
+
+<!-- ============ Animation Lab ============ -->
+<div id="animationOverlay" class="screen hidden">
+  <div class="panel lab-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">ANIMATION LAB</h2>
+      <button type="button" class="panel-close" id="btnAnimLabClose">← MENU</button>
+    </div>
+    <div id="animInspector"></div>
+  </div>
+</div>
+
+<!-- ============ Extras: harmless joke utilities + original FAULTLINE archive ============ -->
+<div id="extrasScreen" class="screen hidden">
+  <div class="panel extras-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">EXTRAS</h2>
+      <button type="button" class="panel-close" id="btnExtrasClose">← MENU</button>
+    </div>
+    <p class="menu-hint dim">THREAT &amp; ARSENAL GUIDE is real: stats and counters for every enemy role, and how every weapon works with its pros and cons. The next six entries are harmless joke utilities. They pretend to optimize something, then admit they changed nothing. The last entry, ORIGINAL FAULTLINE ARCHIVE, is a real gallery of the original Beta 1 art bundle.</p>
+    <div id="extrasGrid" class="extras-grid"></div>
+  </div>
+</div>
+
+<!-- ============ THREAT & ARSENAL GUIDE (EXTRAS, opens after STORY MODE is complete) ============ -->
+<div id="guideScreen" class="screen hidden">
+  <div class="panel guide-panel">
+    <div class="panel-head">
+      <h2 class="panel-title guide-title-main">THREAT &amp; ARSENAL GUIDE</h2>
+      <button type="button" class="panel-close" id="btnGuideClose">← BACK TO EXTRAS</button>
+    </div>
+    <div class="guide-tabs" role="tablist">
+      <button type="button" class="menu-btn guide-tab" id="btnGuideEnemies" data-guide-tab="enemies">ENEMIES</button>
+      <button type="button" class="menu-btn guide-tab" id="btnGuideWeapons" data-guide-tab="weapons">WEAPONS</button>
+    </div>
+    <div id="guideBody" class="guide-body"></div>
+  </div>
+</div>
+
+<!-- ============ ULTIMATE CUSTOM ROOF (beat STORY MODE + clear 5 SPEEDRUN sessions) ============ -->
+<div id="customRoofScreen" class="screen hidden">
+  <div class="panel custom-panel">
+    <div class="panel-head">
+      <h2 class="panel-title custom-title-main">ULTIMATE CUSTOM ROOF</h2>
+      <button type="button" class="panel-close" id="btnCustomClose">← MENU</button>
+    </div>
+    <p class="menu-hint dim custom-lead">Set every enemy from level 1 to 99, then start your own night on the rooftop. Each level up makes that enemy faster, stronger, quicker to react, a better shot and harder to dodge. A low level makes it slower, weaker and slower to react. Higher levels also show up more often. A higher average level raises the NIGHT PRESSURE: more enemies on screen, faster spawns, extra spawn hints, smaller hearts, and EVIL TWIN reinforcements at 75% / 50% / 25% HP. Beat the EVIL TWIN to clear the night.</p>
+    <div id="customPresets" class="custom-presets"></div>
+    <div class="custom-toolbar">
+      <span class="custom-total" id="customTotal"></span>
+      <span class="custom-quick">
+        <button type="button" class="menu-btn custom-mini" id="btnCustomMin">ALL 1</button>
+        <button type="button" class="menu-btn custom-mini" id="btnCustomMax">ALL 99</button>
+      </span>
+    </div>
+    <div class="custom-pressure" id="customPressure"></div>
+    <div id="customLevels" class="custom-grid"></div>
+    <div class="custom-foot">
+      <button type="button" class="menu-btn primary custom-start" id="btnCustomStart">START THE NIGHT</button>
+      <span class="custom-best" id="customBest"></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ULTIMATE CUSTOM ROOF: night cleared ============ -->
+<div id="customClearScreen" class="screen hidden">
+  <div class="panel custom-clear-panel">
+    <h2 class="panel-title custom-title-main">NIGHT CLEARED</h2>
+    <div id="customClearStats" class="death-stats"></div>
+    <p class="menu-hint" id="customClearNote">You beat the EVIL TWIN on your custom roof.</p>
+    <nav class="menu-buttons compact">
+      <button type="button" class="menu-btn primary" id="btnCustomAgain">PLAY THIS NIGHT AGAIN</button>
+      <button type="button" class="menu-btn" id="btnCustomEdit">EDIT LEVELS</button>
+      <button type="button" class="menu-btn" id="btnCustomMenu">MAIN MENU</button>
+    </nav>
+  </div>
+</div>
+
+<div id="trollModal" class="modal hidden">
+  <div class="modal-box troll-box">
+    <h3 class="modal-title" id="trollTitle">UTILITY</h3>
+    <div id="trollBody" class="troll-body"></div>
+    <div class="modal-actions" id="trollActions"></div>
+  </div>
+</div>
+
+<!-- ============ Session review (replay of the last run) ============ -->
+<div id="replayScreen" class="screen hidden">
+  <div class="panel replay-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">SESSION REVIEW</h2>
+      <button type="button" class="panel-close" id="btnReplayClose">← BACK</button>
+    </div>
+    <div id="replayBody"></div>
+  </div>
+</div>
+
+<!-- ============ Diagnostics panel ============ -->
+<div id="diagnosticsOverlay" class="screen hidden">
+  <div class="panel diag-panel">
+    <div class="panel-head">
+      <h2 class="panel-title">DIAGNOSTICS</h2>
+      <button type="button" class="panel-close" id="btnDiagClose">CLOSE</button>
+    </div>
+    <div class="diag-tabs" id="diagTabs"></div>
+    <div id="diagBody" class="diag-body"></div>
+  </div>
+</div>
+
+<!-- ============ Game stage + HUD ============ -->
+<div id="gameStage" class="hidden">
+  <canvas id="gameCanvas" width="960" height="540"></canvas>
+  <div id="speedCountdown" class="speed-countdown hidden">3</div>
+  <!-- 2D HUD v2 (js/hud.js + #hud.hud2d rules): one 3-column / 3-row grid.
+       Contextual pieces stay hidden until their state exists; the speedrun
+       panel is a grid item so it never overlaps the core clusters. -->
+  <div id="hud" class="hud2d hidden">
+    <section class="hud-block hud-tl" aria-label="Player vitals">
+      <div class="hud-vital-row">
+        <span class="hud-label">HP</span>
+        <div class="hud-bar" aria-hidden="true"><div id="hpBar"></div></div>
+        <span class="hud-value" id="hpValue">100/100</span>
+      </div>
+      <div class="hud-vital-row hidden" id="defenseRow">
+        <span class="hud-label" id="armorLabel">SHIELD</span>
+        <div class="hud-bar slim" aria-hidden="true"><div id="shieldBar"></div></div>
+        <span class="hud-value" id="shieldValue"></span>
+      </div>
+      <div id="statusRow" class="hud-status" aria-live="off"></div>
+    </section>
+
+    <section class="hud-block hud-tc" aria-label="Run status and objectives">
+      <div id="loopText" class="hud-title">LOOP 1</div>
+      <div id="modeLine" class="hud-sub hidden"></div>
+      <div id="worldEventLine" class="hud-alert hidden"></div>
+      <div id="bossHud" class="hidden">
+        <div class="hud-boss-head"><span class="boss-name" id="bossName">EVIL TWIN</span><span class="hud-boss-pct" id="bossPct">100%</span></div>
+        <div class="hud-bar boss" aria-hidden="true"><div id="bossBar"></div></div>
+      </div>
+      <div id="aiBadge" class="ai-badge hidden">AI ACTIVE</div>
+    </section>
+
+    <section class="hud-block hud-tr" aria-label="Score and weapon">
+      <div class="hud-score-row"><span id="scoreText">0</span><span id="comboText"></span></div>
+      <div class="hud-weapon-row"><span id="weaponText">RIFLE</span><span id="ammoText">30/90</span></div>
+      <div id="reloadRow" class="hud-reload hidden"><div class="hud-bar slim" aria-hidden="true"><div id="reloadBar"></div></div></div>
+      <div id="powerBelt" class="power-belt hidden" aria-live="off"></div>
+    </section>
+
+    <section class="hud-block hud-bc" aria-label="Style and mode meter">
+      <div id="meterHud" class="hud-meter hidden">
+        <span class="hud-label" id="meterLabel">METER</span>
+        <div class="hud-bar meter" aria-hidden="true"><div id="meterBar"></div></div>
+        <span class="hud-value" id="meterText"></span>
+      </div>
+      <div class="hud-style">
+        <span class="hud-label">STYLE</span>
+        <div class="hud-bar style" aria-hidden="true"><div id="styleBar"></div></div>
+        <span id="styleRank" class="style-rank">D</span>
+      </div>
+    </section>
+
+    <div id="fpsReadout" class="fps hidden">-- fps</div>
+
+    <div id="speedRunHud" class="speed-hud placement-top-right hidden" aria-live="off">
+      <div class="speed-title">FAULTLINE SPEEDRUN</div>
+      <div class="speed-clock" id="speedClock">00:00.000</div>
+      <div class="speed-status" id="speedStatus">READY</div>
+      <div class="speed-grid">
+        <div><span>CURRENT SPLIT</span><b id="speedCurrentSplit">—</b></div>
+        <div><span>PERSONAL BEST</span><b id="speedPb">—</b></div>
+        <div><span>TIME DIFFERENCE</span><b id="speedDiff">—</b></div>
+      </div>
+      <div class="speed-splits" id="speedSplits"></div>
+      <div class="speed-roster" id="speedHudRoster"></div>
+      <div class="speed-actions">
+        <button type="button" class="diag-btn" id="speedRestartHud" title="Restart this speedrun attempt">↻ RESTART RUN</button>
+      </div>
+    </div>
+  </div>
+  <!-- Touch controls (phone / tablet): shown by CSS only in touch mode while
+       the HUD is live. Every button feeds the engine input layer. -->
+  <div id="touchPad" aria-label="Touch controls">
+    <div class="touch-zone touch-left">
+      <button type="button" class="touch-btn move" data-touch="left" aria-label="Move left">◀</button>
+      <button type="button" class="touch-btn move" data-touch="right" aria-label="Move right">▶</button>
+    </div>
+    <div class="touch-zone touch-right">
+      <div class="touch-util">
+        <button type="button" class="touch-btn util" data-touch="pause" aria-label="Pause">II</button>
+        <button type="button" class="touch-btn util" data-touch="cycle" aria-label="Swap weapon">SWAP</button>
+        <button type="button" class="touch-btn util" data-touch="reload" aria-label="Reload">RLD</button>
+        <button type="button" class="touch-btn util" data-touch="assist" aria-label="Takedown">TKDN</button>
+      </div>
+      <div class="touch-actions">
+        <div class="touch-col">
+          <button type="button" class="touch-btn small" data-touch="slide" aria-label="Slide">SLIDE</button>
+          <button type="button" class="touch-btn small" data-touch="dash" aria-label="Dash">DASH</button>
+        </div>
+        <div class="touch-col">
+          <button type="button" class="touch-btn act punch" data-touch="punch" aria-label="Punch">PUNCH</button>
+          <button type="button" class="touch-btn act jump" data-touch="jump" aria-label="Jump">JUMP</button>
+        </div>
+        <div class="touch-col">
+          <button type="button" class="touch-btn act fire" data-touch="fire" aria-label="Fire">FIRE</button>
+        </div>
+      </div>
+    </div>
+    <div class="touch-rotate">ROTATE TO LANDSCAPE FOR THE FULL VIEW</div>
+  </div>
+</div>
+
+<!-- ============ Overlays (real-time performance monitor + developer diagnostics) ============ -->
+<div id="perfOverlay" class="hud-overlay hidden"></div>
+<div id="devOverlay" class="hud-overlay dev hidden"></div>
+
+<div id="toastHost" aria-live="polite"></div>
+
+<!-- ============ Reset all progress (warning + recovery save) ============ -->
+<div id="resetProgressModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resetProgressTitle">
+  <div class="modal-box reset-progress-box">
+    <h3 class="modal-title" id="resetProgressTitle">RESET ALL PROGRESS</h3>
+    <p class="modal-text"><b>WARNING:</b> This erases ALL progress: XP, STORY MODE, unlocks (EXPERIMENTS, EXTRAS, SPEEDRUN, SHOP), SHOP items, medals, records and saved checkpoints in both the 2D and 3D builds. Everything starts again from zero.</p>
+    <p class="modal-text" id="resetProgressWarn">This cannot be undone unless a recovery save is available.</p>
+    <p class="modal-text dim" id="resetProgressState"></p>
+    <p class="modal-text" id="resetProgressRecovery"></p>
+    <div class="reset-progress-actions">
+      <button type="button" class="menu-btn danger" id="btnResetProgressConfirm">YES - RESET EVERYTHING</button>
+      <button type="button" class="menu-btn" id="btnRecoveryRestore">RESTORE RECOVERY SAVE</button>
+      <button type="button" class="menu-btn primary" id="btnResetProgressCancel">CANCEL</button>
+    </div>
+    <p class="menu-hint" id="resetProgressResult" hidden></p>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/diagnostics.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/world.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/ops.js"></script>
+<script src="js/speedrun.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/story.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/custom.js"></script>
+<script src="js/vault.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/shell.js"></script>
+</body>
+</html>

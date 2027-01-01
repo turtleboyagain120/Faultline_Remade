@@ -1,0 +1,375 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-12-31",
+  "description": "Historical found-and-fixed error registry. Every entry below was a real defect observed in a real run and verified fixed by re-running the affected test. New runtime errors are captured per-session in the browser (FAULTLINE.diagnostics, localStorage fl3:errorlog) and summarized via python launcher.py errors <export>.",
+  "fixed": [
+    {
+      "id": "v2-boot-missing-modules",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "boot",
+      "symptom": "Game could not boot: index.html referenced five modules (engine.js, diagnostics.js, animation.js, modes.js, game3d.js) that were never shipped.",
+      "fix": "All five modules rebuilt and integrated; module presence verified at boot by the engine registry."
+    },
+    {
+      "id": "v2-dom-contract",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "boot",
+      "symptom": "game.js expected ~14 DOM ids that index.html did not contain - null dereference on first frame.",
+      "fix": "index.html rebuilt around the verified DOM contract."
+    },
+    {
+      "id": "v2-missing-audio",
+      "fixedIn": "1.0.0",
+      "severity": "warning",
+      "category": "audio",
+      "symptom": "Two WAV assets 404'd on every start; the game shipped without its music.",
+      "fix": "Audio became 100% procedural WebAudio synthesis - zero files, offline-safe."
+    },
+    {
+      "id": "v3-keymap-undefined",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "engine",
+      "symptom": "On a fresh profile, settings.keymap was undefined after loadSettings(), crashing every input poll ('Cannot read properties of undefined (reading mute/jump)').",
+      "fix": "loadSettings now falls back to the default keymap when no stored copy exists. Verified by the headless smoke test on a cleared profile."
+    },
+    {
+      "id": "v3-touchbuttons-path",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "game",
+      "symptom": "game.js read engine.input.touchButtons - the touch state lives at engine.touchButtons; jump polling crashed on first frame.",
+      "fix": "All references corrected; touch input path now covered by the smoke test."
+    },
+    {
+      "id": "v3-posefor-dt",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "game",
+      "symptom": "poseFor used a dt variable that was not a parameter - ReferenceError on the first animation pose.",
+      "fix": "dt is passed explicitly; gait advance verified in the run smoke test (distance > 120 in 2 s)."
+    },
+    {
+      "id": "v3-combat-vieww",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "combat",
+      "symptom": "combat.js render referenced an undefined VIEW_W constant.",
+      "fix": "Constant defined; combat render verified in the smoke screenshots."
+    },
+    {
+      "id": "v3-death-order",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "game",
+      "symptom": "updatePlayer early-returned on state.dead BEFORE the ragdoll branch, so the death ragdoll never stepped and the death screen never appeared.",
+      "fix": "Ragdoll branch moved first; death flow verified end-to-end in the smoke test."
+    },
+    {
+      "id": "v3-intro-screen-name",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "shell",
+      "symptom": "The intro cinematic never updated or skipped: state checks compared against 'intro' while the screen id is 'introScreen'.",
+      "fix": "Checks unified; intro plays, animates and skips on Space (verified)."
+    },
+    {
+      "id": "v3-gl-line-upload",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "webgl",
+      "symptom": "The 3D line batch uploaded lineCount*7 floats instead of lineCount*14, so drawArrays read stale buffer memory - garbage geometry and multi-second stalls under software GL.",
+      "fix": "Upload size corrected; the runner went from ~2 fps to a full 60 fps in the headless WebGL test."
+    },
+    {
+      "id": "v3-settings-pause-menu",
+      "fixedIn": "1.0.0",
+      "severity": "warning",
+      "category": "3d",
+      "symptom": "Closing the 3D settings screen left the pause menu hidden with the game still paused.",
+      "fix": "Settings close restores the pause overlay when opened from pause."
+    },
+    {
+      "id": "v3-anim-rig-orientation",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "animation",
+      "symptom": "The inherited 2.0.1 Lab skeleton drew the torso downward (chest below hip, head near the feet) - the figure rendered inverted, and legs were mirrored against the data.",
+      "fix": "Shared rig semantics defined from the data itself (torso rest=up, limbs rest=down, positive angle = forward) and used by the Lab, the game renderer and the ragdoll solver. Verified: head above chest above hip above feet at rest."
+    },
+    {
+      "id": "overhaul-3d-ragdoll-sticks",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "3d",
+      "symptom": "3D ragdolls vanished on the first physics step: bone stick rest lengths were computed with vec3 helpers on {x,y,z} joint objects, so every stick length was NaN and the joints collapsed.",
+      "fix": "Stick lengths now use a point-distance helper over the joint objects. Re-tested: five downed enemies settle on the arena deck (hip y ~ 6) and render through the same character builder."
+    },
+    {
+      "id": "overhaul-3d-render-glitches",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "3d",
+      "symptom": "After the renderer rewrite the 3D runner paused itself one frame in (missing updateRagdolls; menu backdrop crash on unlit window slots) and the FPS view rendered only the clear colour (crosshair called an undefined line helper).",
+      "fix": "Added the ragdoll update pass, skipped unlit window slots, routed the crosshair through the line batch. Re-tested in headless Chromium: runner advances, arena renders, console errors 0."
+    },
+    {
+      "id": "overhaul-fps-spawn-facing",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "3d",
+      "symptom": "The FPS arena opened looking out over the tower ring instead of into the deck, and enemies spawned in the player's face (giant models, no visible floor).",
+      "fix": "Start at the deck centre looking across it, spawn the wave ring inside the railing and hold enemies at 94 units. Re-tested: full arena deck, pillars, rail, ring towers and clear enemy silhouettes render."
+    },
+    {
+      "id": "overhaul-2d-muzzle-origin",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "2d",
+      "symptom": "2D shots ignored the muzzle position passed by the player controller and spawned at the old hip anchor, so tracers started off the drawn gun; the opening run also ended in the first gap after ~1.2 s of holding right.",
+      "fix": "firePlayerWeapon now honours originX/originY; the launch slab was extended to x=760 so the opening run has runway, and the slab now carries an opening encounter. Re-tested through the full browser flow (kills, score, pause, death, retry)."
+    },
+    {
+      "id": "overhaul-2d-downed-kills-credit",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "combat",
+      "symptom": "Finishing a downed enemy while it was a ragdoll killed it silently: no kill count, no score, no combo, because the bullet-to-ragdoll path passed the wrong options object and dropped the onKill callback.",
+      "fix": "Ragdoll hits now receive { onKill } like standing hits. Re-tested: four fresh browser runs with assisted fire each recorded kills and score, including kills on downed enemies."
+    },
+    {
+      "id": "v2-frame-limiter-aliasing",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "engine",
+      "symptom": "The frame limiter skipped render frames relative to the last rendered timestamp, so a 60 FPS cap on a 144 Hz display ran on only 3 of every 4 refreshes (about 48 FPS) instead of a steady 60.",
+      "fix": "makeLoop now advances a fixed-slot schedule (next += 1000/limit) with stall resync, independent of the display refresh rate. Verified with a synthetic 144 Hz rAF timeline: the 60 cap executes 60 updates per 144 refreshes and the 30 cap executes 30."
+    },
+    {
+      "id": "v2-tactic-dodge-whiff",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "combat",
+      "symptom": "The first Tactic AI dodge only moved an enemy sideways on the same line as the incoming round, so the bullet still connected and the dodge did nothing.",
+      "fix": "A dodge now opens a 0.2 s juke window during which incoming rounds pass through and humanoid enemies hop. Re-tested in the browser: one incoming round triggered a dodge, the target lost no HP, and lead shots were confirmed against a moving player."
+    },
+    {
+      "id": "v2-fps-reload-overfill",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "3d",
+      "symptom": "In the 3D FPS arena, reloading with a partial magazine removed a full magazine from reserve even when reserve was lower than the missing rounds, then refilled the magazine to 30 - reserve could go negative and grant free ammo.",
+      "fix": "tryReload now moves only the rounds actually available (reloadAmount) and the reload completion adds that same amount. Verified in the browser: a DMR with 2/10 in the magazine and 3 in reserve finishes reloading at 5/10 with 0 reserve, and a second reload at zero reserve does nothing."
+    },
+    {
+      "id": "remastered-ai-target-id",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "ai",
+      "symptom": "The autopilot moved, jumped and pushed enemies but fired 0 shots in an 8-second debug run: enemies had no id field, so the AI target lookup returned null every frame and its reaction timer reset before it could fire.",
+      "fix": "ai.js now tracks the live enemy object reference (enemyById validates the object is still in combat.enemies() and not dead) and aim line-of-sight ignores thin deck slabs. Re-test: 15 shots, 7 kills, score 212 and x 314->1865 in 6.6 seconds."
+    },
+    {
+      "id": "remastered-quality-preset-partial",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "graphics",
+      "symptom": "Choosing the LOW quality preset changed resolution and particles but left dynamicLights, colorGrading and filmGrain at their old values, so the new lighting/grade/grain settings did not follow the preset.",
+      "fix": "applyQualityPreset now applies the preset's lights/bloom/grain fields to dynamicLights, colorGrading and filmGrain before persisting. Browser check: LOW -> quality low, dyn false, grain false; ULTRA -> dyn true, grain true. The announcement no longer claims shadows that the renderer does not have."
+    },
+    {
+      "id": "remastered-hyper-weather-delay",
+      "fixedIn": "1.0.0",
+      "severity": "minor",
+      "category": "world",
+      "symptom": "The Hyper Weather experiment shortened later events but kept the normal 9-16 second wait before the first one, so a 7-second comparison run saw no event with the experiment on.",
+      "fix": "world.beginRun now schedules the first environmental event at 3-6 seconds when expHyperWeather is enabled. Browser check with seed 12345 over 7 simulated seconds: off = 0 events, on = 1 event (plus 3 vs 0 destructible barrels with expDestruction)."
+    },
+    {
+      "id": "remastered-extras-screen-hide",
+      "fixedIn": "1.0.0",
+      "severity": "minor",
+      "category": "ui",
+      "symptom": "enterMenu() hid only the original screens, so after leaving EXTRAS or SESSION REVIEW through code paths other than their close buttons the overlay could stay on top of the main menu.",
+      "fix": "showScreen now also hides extrasScreen, replayScreen and the in-game overlays; enterMenu closes the troll modal and replay and clears the AI auto-retry timers."
+    },
+    {
+      "id": "speedrun-hundred-required-pickups",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "speedrun",
+      "symptom": "100% mode counted only coin, powerCube and secret pickups as required, so the whole category came down to 1-2 pickups and ignored shields, weapons, hearts and ammo on the fixed route.",
+      "fix": "COLLECT_KINDS now covers ammo, shield, weapon, heart, coin, powerCube and secret with x <= 3900. Browser check on seed 6271358: 7 required pickups (3 shield, 1 ammo, 1 weapon, 1 heart, 1 coin); taking all 7 and beating the boss gives a valid 100% run with 7/7 collectibles."
+    },
+    {
+      "id": "speedrun-checkpoint-total-stale",
+      "fixedIn": "1.0.0",
+      "severity": "minor",
+      "category": "speedrun",
+      "symptom": "Speedrun result and history cards could show checkpoints 1/0 because the total was read from an old counter while the hit count came from the live checkpoint list.",
+      "fix": "cpTotal is now S.checkpoints.length and both result and history use checkpointsHit/checkpointsTotal from the same list. Browser check: No Major Skips run that misses the checkpoint shows invalid with 'Missed 1 of 1 required checkpoint(s)'."
+    },
+    {
+      "id": "fl2-pointer-lock-overlay",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "ui",
+      "symptom": "Faultline II kept mouse pointer lock after the win or death screen opened, so clicks on the overlay buttons could land on the locked canvas instead of RUN AGAIN or RESTART RUN.",
+      "fix": "releasePointer() now exits pointer lock in win() and die() before the overlay shows. Browser check: after win RUN AGAIN restarts at z 3.2 with kills 0 and mag 30; after death RESTART RUN restores hp 100 at z 3.2."
+    },
+    {
+      "id": "extras-ima-crash-removed",
+      "fixedIn": "1.0.0",
+      "severity": "minor",
+      "category": "ui",
+      "symptom": "The EXTRAS seventh card was IMA CRASH MODE, which deliberately replaced the active game tab with a fake crash screen. It conflicted with the stable-release requirement and the sequel's no-intentional-crash rule.",
+      "fix": "Removed the crash card, the crashThisTab()/crashSilence() code and its modal branch. Replaced it with ORIGINAL FAULTLINE ARCHIVE, a read-only gallery of the 40 original starter art SVGs, design notes and audio credits. Browser check: 7 cards render, the archive opens 40 images, no crash scene or __faultlineTabCrashed flag exists."
+    },
+    {
+      "id": "audio-real-theme-fallback",
+      "fixedIn": "1.0.0",
+      "severity": "major",
+      "category": "audio",
+      "symptom": "The remade release had no real music or click assets even though the original FAULTLINE ZIP shipped two CC0 WAV files; credits also claimed the original audio was unused.",
+      "fix": "Added the original x1shi theme (converted WAV to OGG) and victorium183 menu accept WAV as primary music and UI clicks, with the procedural sequencer as automatic fallback; credits.txt, the credits screen, README and manifest audio list were updated. Browser check: audio.info().theme reported playing, fallback stayed idle, no page errors."
+    },
+    {
+      "id": "quality-preset-3d-not-applied",
+      "fixedIn": "1.0.0",
+      "severity": "major",
+      "category": "settings",
+      "symptom": "In the 3D build, choosing a quality preset changed only the stored quality name: resolution scale, particle density, dynamic lights, color grading and film grain stayed unchanged, and the canvas kept its old size. The 2D preset buttons also did not resize the canvas.",
+      "fix": "setSetting('quality') now delegates to applyQualityPreset so every path applies all preset fields. The 3D settings select calls it and then resizeGL(); the 2D preset buttons and range slider call resizeCanvas(); resizeGL() reads the effective (automatic x base) resolution. Browser check: every preset changes settings and canvas size in both builds."
+    },
+    {
+      "id": "webgl-context-lost-no-recovery",
+      "fixedIn": "1.0.0",
+      "severity": "major",
+      "category": "webgl",
+      "symptom": "After a WebGL context loss the renderer stayed lost and the 3D build only showed a reload message; there was no restore listener and no safe graphics fallback.",
+      "fix": "The context lost handler now switches to BROKE PC MODE, records the error and asks the browser to restore the context. A webglcontextrestored listener recompiles the renderer, resizes the canvas, hides the error and announces recovery; if restoration fails the message asks for a reload. Browser check: simulate loseContext/restoreContext on the runner and the game recovers at BROKE PC MODE with no page errors."
+    },
+    {
+      "id": "extras-joke-utilities-unlabelled",
+      "fixedIn": "1.0.0",
+      "severity": "minor",
+      "category": "ui",
+      "symptom": "The six EXTRAS utility cards used professional names, fake progress bars and fake readouts without saying they were parodies, so they looked like broken or fake features.",
+      "fix": "Each card is now tagged and described as a harmless JOKE (LOADER, CALIBRATION, UI, TELEMETRY, NAVIGATION, SYNC) that changes nothing, and ORIGINAL FAULTLINE ARCHIVE is tagged REAL. The EXTRAS intro says the same. The short joke skits stay as clearly labelled parodies and no file, save or setting is touched."
+    },
+    {
+      "id": "fps-tracer-frame-rate-tied",
+      "fixedIn": "1.0.0",
+      "severity": "minor",
+      "category": "3d",
+      "symptom": "The FPS arena tracer subtracted a fixed 0.016 s from its lifetime inside render(), so tracer visibility depended on the render frame rate instead of elapsed time.",
+      "fix": "The tracer now subtracts state.rdt (the same clamped delta used by the game loop), and BROKE PC MODE draws one tracer segment instead of three."
+    },
+    {
+      "id": "postfx-muzzle-light-noop",
+      "fixedIn": "1.0.0",
+      "severity": "minor",
+      "category": "graphics",
+      "symptom": "The 2D muzzle-flash dynamic light multiplied its alpha by (settings.adaptiveScale ? 1 : 1), which is always 1 and never scaled with adaptive effects.",
+      "fix": "The alpha now multiplies by engine.perf.adaptiveScale, so automatic effect scaling really lowers the light energy."
+    },
+    {
+      "id": "audio-settings-text-stale",
+      "fixedIn": "1.0.0",
+      "severity": "minor",
+      "category": "text",
+      "symptom": "Two audio setting descriptions still claimed that everything is synthesized live with no files and described only the adaptive sequencer, which became false when the real CC0 theme and click were added.",
+      "fix": "MASTER VOLUME and MUSIC VOLUME descriptions now name the real CC0 theme, the synthesized fallback and live synthesized effects."
+    },
+    {
+      "id": "world-quality-change-stale",
+      "fixedIn": "1.0.0",
+      "severity": "minor",
+      "category": "2d",
+      "symptom": "The 2D skyline was built only at run start, so changing quality during a run did not rebuild it, and the renderer iterated every hidden section, off-screen pickup and debris item.",
+      "fix": "The skyline now rebuilds when the quality preset changes (one layer in BROKE PC MODE). Whole sections outside the camera are skipped, debris and drops are culled by x, BROKE PC MODE skips stars, clouds, second haze, fog veil, foreground strip, blood decals, blurred lightning bolt and checkpoint glows, and FX objects are pooled with hard caps."
+    },
+    {
+      "id": "pc-requirements-remade-page",
+      "fixedIn": "1.0.0",
+      "severity": "major",
+      "category": "ui",
+      "symptom": "The remade build had no standalone PC Requirements and Performance Warning page linked from its own main menu; the page existed only in Faultline II.",
+      "fix": "Added pc-requirements.html with actual measured evidence, preset details, BROKE PC MODE, automatic assistance and emergency fallback notes. The main menu link is directly below RUN THE CITY and the 3D menu has the same link; both open the standalone page and BACK TO MENU returns to index.html without starting a run. File budget is 116."
+    },
+    {
+      "id": "fps-mouse-look-pointer-lock",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "3d",
+      "symptom": "In the FPS arena, mouse-look read absolute clientX/clientY, which browsers freeze while pointer lock is active, so the camera did not turn with physical mouse movement in normal play.",
+      "fix": "The input layer now accumulates movementX/movementY while pointer lock is active and resets the deltas each frame; FPS look uses those deltas under lock and keeps absolute cursor deltas only when unlocked. Verified in headless Chromium with real pointer lock (mouse move yaw delta observed) and synthetic relative events."
+    },
+    {
+      "id": "toast-stack-covers-settings",
+      "fixedIn": "1.0.0",
+      "severity": "minor",
+      "category": "ui",
+      "symptom": "Rapid setting changes stacked unlimited announcement toasts across the settings panel, covering controls until they timed out.",
+      "fix": "The announcement host keeps at most three visible toasts and toast width is capped to the viewport so the stack stays compact."
+    },
+    {
+      "id": "fps-broke-far-enemy-slab",
+      "fixedIn": "1.0.0",
+      "severity": "minor",
+      "category": "3d",
+      "symptom": "In LOW and BROKE PC MODE the FPS arena swapped any enemy beyond 96 units for a single 18x76x18 box. Enemies attack from 94 units, so new wave attackers appeared as giant flat red slabs before popping into full models.",
+      "fix": "The reduced far-enemy form is now a four-box humanoid silhouette (head, torso, two legs) that only applies beyond 130 units; combat-range enemies always keep their normal character rigs. Verified in BROKE PC wave 2 screenshots."
+    },
+    {
+      "id": "amp-ai-persisted",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "gameplay",
+      "symptom": "AI control was saved in settings, so a reload or restart could bring back AI play without the user asking for it.",
+      "fix": "AI mode is now a session-only flag: loadSettings forces aiControl false, persistSettings strips it, toggle never writes settings, and the menu button/F4 only switch the current session."
+    },
+    {
+      "id": "amp-audio-before-confirm",
+      "fixedIn": "1.0.0",
+      "severity": "error",
+      "category": "audio",
+      "symptom": "audio.preload() created the AudioContext during boot, before the visitor clicked anything, so the first screen was not guaranteed silent.",
+      "fix": "engine.boot() awaits the confirmation gate before anything else and preload() no longer builds the graph; unlock() runs inside the I CONFIRM click."
+    },
+    {
+      "id": "amp-ik-stretch",
+      "fixedIn": "1.0.0",
+      "severity": "warning",
+      "category": "animation",
+      "symptom": "3D arms stretched past their bone length when a hand target (aim, lunge, reload) sat farther than L1+L2 from the shoulder.",
+      "fix": "reachLimit() pulls hand targets inside L1+L2-0.4 before two-bone IK, so limbs never warp or stretch."
+    },
+    {
+      "id": "amp-fps-takedown-lowhp",
+      "fixedIn": "1.0.0",
+      "severity": "warning",
+      "category": "gameplay",
+      "symptom": "FPS Arena and Runner allowed a takedown on any enemy under 45% HP even when it was not staggered.",
+      "fix": "takedownReady / runnerMeleeReady now require stagger > 0.12; punch, headshots and heavy hits open the window."
+    },
+    {
+      "id": "amp-enemy-lockstep",
+      "fixedIn": "1.0.0",
+      "severity": "warning",
+      "category": "animation",
+      "symptom": "2D enemies used the same gait curve and amplitude, so groups marched in visible lockstep.",
+      "fix": "Per-enemy animSeed and gaitVar add stride bias, a second leg harmonic, per-side knee bias, chest roll, step bounce and seeded breathing/sway; phase still follows real distance."
+    },
+    {
+      "id": "amp-fps-wheel-target",
+      "fixedIn": "1.0.0",
+      "severity": "warning",
+      "category": "input",
+      "symptom": "The FPS mouse wheel listener only cycled when the wheel event target was the canvas, so wheel switching failed under pointer lock or over HUD layers.",
+      "fix": "The wheel listener accepts pointer-locked events, prevents page scroll, and now cycles the 3 weapon slots (up = previous, down = next)."
+    }
+  ]
+}

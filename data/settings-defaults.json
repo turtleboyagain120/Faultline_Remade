@@ -1,0 +1,489 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-12-31",
+  "settings": [
+    {
+      "tab": "GAMEPLAY",
+      "key": "movementAssist",
+      "type": "bool",
+      "def": false,
+      "label": "MOVEMENT ASSIST",
+      "desc": "Forgiving ledge grabs, coyote time and gentler landings. Recommended for controllers."
+    },
+    {
+      "tab": "GAMEPLAY",
+      "key": "checkpointSaves",
+      "type": "bool",
+      "def": true,
+      "label": "CHECKPOINT SAVES",
+      "desc": "Autosave each run at checkpoints so RESTORE RUN can resume a seeded run later."
+    },
+    {
+      "tab": "GAMEPLAY",
+      "key": "stickResponse",
+      "type": "enum",
+      "def": "linear",
+      "options": [
+        "soft",
+        "linear",
+        "sharp"
+      ],
+      "scope": "both",
+      "label": "STICK RESPONSE",
+      "desc": "Analog response curve for the gamepad left stick."
+    },
+    {
+      "tab": "GAMEPLAY",
+      "key": "tacticAi",
+      "type": "bool",
+      "def": true,
+      "scope": "2d",
+      "label": "TACTIC AI (LEAD + DODGE)",
+      "desc": "Enemies lead their shots toward your momentum and sidestep incoming fire. Turn off for slower, straight-shooting enemies."
+    },
+    {
+      "tab": "GAMEPLAY",
+      "key": "aiControl",
+      "type": "bool",
+      "def": false,
+      "scope": "2d",
+      "label": "AI MODE (THIS SESSION ONLY)",
+      "desc": "An autopilot reads the live game state and plays the run: navigation, combat, pickups, dodging and recovery. Session only - it never saves and resets to human play on reload. Toggle with the AI MODE button, F4, or the pause menu."
+    },
+    {
+      "tab": "GAMEPLAY",
+      "key": "aiDifficulty",
+      "type": "enum",
+      "def": "normal",
+      "options": [
+        "easy",
+        "normal",
+        "hard"
+      ],
+      "scope": "2d",
+      "label": "AI SKILL",
+      "desc": "Reaction time and aggressiveness of the autopilot. Does not change enemy difficulty."
+    },
+    {
+      "tab": "GAMEPLAY",
+      "key": "dynamicEvents",
+      "type": "bool",
+      "def": true,
+      "scope": "2d",
+      "label": "DYNAMIC ENVIRONMENT EVENTS",
+      "desc": "Weather and city events change during a run: clear skies, acid rain, fog banks and ion storms with wind and lightning."
+    },
+    {
+      "tab": "GAMEPLAY",
+      "key": "adaptiveAI",
+      "type": "bool",
+      "def": true,
+      "scope": "2d",
+      "label": "ADAPTIVE ENEMY INTELLIGENCE",
+      "desc": "Enemies gradually counter your repeated tactics (camping, spraying, sliding, staying airborne) within fair limits."
+    },
+    {
+      "tab": "GAMEPLAY",
+      "key": "touchControls",
+      "type": "enum",
+      "def": "auto",
+      "options": [
+        "auto",
+        "on",
+        "off"
+      ],
+      "scope": "2d",
+      "label": "TOUCH CONTROLS",
+      "desc": "AUTO shows the on-screen pad on phones and tablets. ON forces the pad on (also with a mouse or keyboard). OFF hides it."
+    },
+    {
+      "tab": "GRAPHICS",
+      "key": "quality",
+      "type": "enum",
+      "def": "high",
+      "options": [
+        "low",
+        "medium",
+        "high",
+        "ultra",
+        "brokepc"
+      ],
+      "scope": "both",
+      "label": "QUALITY PRESET",
+      "desc": "LOW, MEDIUM, HIGH, ULTRA or BROKE PC MODE. Each really changes resolution, particles, glow, color grading, dynamic lights, film grain, weather detail, draw distance and 3D geometry detail."
+    },
+    {
+      "tab": "GRAPHICS",
+      "key": "resolutionScale",
+      "type": "range",
+      "def": 1,
+      "min": 0.5,
+      "max": 1.25,
+      "step": 0.05,
+      "scope": "both",
+      "label": "RESOLUTION SCALE",
+      "desc": "Internal render scale. Lower it if frame time climbs."
+    },
+    {
+      "tab": "GRAPHICS",
+      "key": "dynamicLights",
+      "type": "bool",
+      "def": true,
+      "scope": "2d",
+      "label": "DYNAMIC LIGHTING",
+      "desc": "Muzzle flashes, explosions, pickups, lightning and the hero core light the scene on an additive light pass."
+    },
+    {
+      "tab": "GRAPHICS",
+      "key": "colorGrading",
+      "type": "bool",
+      "def": true,
+      "scope": "2d",
+      "label": "COLOR GRADING + BLOOM",
+      "desc": "Filmic contrast grade, vignette and soft neon bloom overlay."
+    },
+    {
+      "tab": "GRAPHICS",
+      "key": "filmGrain",
+      "type": "bool",
+      "def": true,
+      "scope": "2d",
+      "label": "ATMOSPHERIC GRAIN",
+      "desc": "Subtle animated film grain and drifting atmospheric dust."
+    },
+    {
+      "tab": "GRAPHICS",
+      "key": "frameLimit",
+      "type": "enum",
+      "def": 0,
+      "options": [
+        0,
+        30,
+        60,
+        80,
+        120,
+        144
+      ],
+      "scope": "both",
+      "label": "FRAME LIMIT (30-144)",
+      "desc": "Smooth adjustable cap from 30 to 144 FPS. 0 = uncapped; pick the rate your display holds steadily."
+    },
+    {
+      "tab": "GRAPHICS",
+      "key": "adaptiveEffects",
+      "type": "bool",
+      "def": true,
+      "scope": "both",
+      "label": "AUTOMATIC PERFORMANCE ASSISTANCE",
+      "desc": "Monitors frame rate and lowers effects, then dynamic resolution, then the quality preset (down to BROKE PC MODE) when frames stay slow. Turn off to lock your chosen preset and resolution."
+    },
+    {
+      "tab": "GRAPHICS",
+      "key": "particleDensity",
+      "type": "range",
+      "def": 1,
+      "min": 0.3,
+      "max": 1.5,
+      "step": 0.1,
+      "scope": "both",
+      "label": "PARTICLE DENSITY",
+      "desc": "Multiplier on sparks, blood droplets and debris counts."
+    },
+    {
+      "tab": "GRAPHICS",
+      "key": "bloodPersistence",
+      "type": "enum",
+      "def": "standard",
+      "options": [
+        "brief",
+        "standard",
+        "extended"
+      ],
+      "scope": "2d",
+      "label": "BLOOD PERSISTENCE",
+      "desc": "How long crimson splats stay on the rooftops."
+    },
+    {
+      "tab": "GRAPHICS",
+      "key": "bloodMode",
+      "type": "enum",
+      "def": "16+",
+      "options": [
+        "13+",
+        "16+",
+        "18+"
+      ],
+      "scope": "both",
+      "label": "BLOOD REALISM (13+ / 16+ / 18+)",
+      "desc": "13+ uses small stylized arc splats, 16+ uses medium realistic splatters, 18+ uses large heavy splatter textures. 18+ is the last option, for adults only, and needs three YES clicks. New splat textures render in 2D."
+    },
+    {
+      "tab": "ACCESSIBILITY",
+      "key": "reduceMotion",
+      "type": "bool",
+      "def": false,
+      "scope": "both",
+      "label": "REDUCE MOTION",
+      "desc": "Disables screen shake, parallax drift and UI transitions."
+    },
+    {
+      "tab": "ACCESSIBILITY",
+      "key": "comfortFx",
+      "type": "bool",
+      "def": false,
+      "scope": "2d",
+      "label": "COMFORT FX",
+      "desc": "Softens flashes, hit-stop and camera punch."
+    },
+    {
+      "tab": "ACCESSIBILITY",
+      "key": "reticleSize",
+      "type": "enum",
+      "def": "medium",
+      "options": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "scope": "2d",
+      "label": "RETICLE SIZE",
+      "desc": "Aim reticle scale."
+    },
+    {
+      "tab": "ACCESSIBILITY",
+      "key": "uiScale",
+      "type": "range",
+      "def": 1,
+      "min": 0.75,
+      "max": 1.5,
+      "step": 0.05,
+      "scope": "both",
+      "label": "UI SCALE",
+      "desc": "Interface text and control scale. Applies live to menus and HUD."
+    },
+    {
+      "tab": "ACCESSIBILITY",
+      "key": "readableText",
+      "type": "bool",
+      "def": false,
+      "scope": "both",
+      "label": "READABLE TEXT",
+      "desc": "Larger, higher-contrast interface text with more line spacing."
+    },
+    {
+      "tab": "ACCESSIBILITY",
+      "key": "highContrast",
+      "type": "bool",
+      "def": false,
+      "scope": "both",
+      "label": "HIGH CONTRAST UI",
+      "desc": "Stronger borders and brighter labels on menus and HUD."
+    },
+    {
+      "tab": "ACCESSIBILITY",
+      "key": "colorblindMode",
+      "type": "enum",
+      "def": "off",
+      "options": [
+        "off",
+        "deuteranopia",
+        "protanopia",
+        "tritanopia"
+      ],
+      "scope": "both",
+      "label": "COLOR FILTER",
+      "desc": "Applies a color-vision correction filter to the whole game view."
+    },
+    {
+      "tab": "ACCESSIBILITY",
+      "key": "shakeScale",
+      "type": "range",
+      "def": 1,
+      "min": 0,
+      "max": 1.5,
+      "step": 0.1,
+      "scope": "2d",
+      "label": "CAMERA SHAKE",
+      "desc": "Multiplier for screen shake from firing, hits and explosions. 0 disables it."
+    },
+    {
+      "tab": "AUDIO",
+      "key": "masterVolume",
+      "type": "range",
+      "def": 0.8,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "scope": "both",
+      "label": "MASTER VOLUME",
+      "desc": "Music and effects level. The real CC0 theme plays alongside live synthesized sound."
+    },
+    {
+      "tab": "AUDIO",
+      "key": "musicVolume",
+      "type": "range",
+      "def": 0.7,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "scope": "both",
+      "label": "MUSIC VOLUME",
+      "desc": "Level of the background music: the real CC0 theme with a synthesized fallback if it cannot load."
+    },
+    {
+      "tab": "AUDIO",
+      "key": "sfxVolume",
+      "type": "range",
+      "def": 0.85,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "scope": "both",
+      "label": "SFX VOLUME",
+      "desc": "Level of weapons, impacts and interface sounds."
+    },
+    {
+      "tab": "AUDIO",
+      "key": "ambienceVolume",
+      "type": "range",
+      "def": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "scope": "both",
+      "label": "AMBIENCE VOLUME",
+      "desc": "Level of the weather and city ambience bed (rain, wind, storm drone)."
+    },
+    {
+      "tab": "AUDIO",
+      "key": "muted",
+      "type": "bool",
+      "def": false,
+      "scope": "both",
+      "label": "MUTE",
+      "desc": "Silence all output. M toggles it anywhere."
+    },
+    {
+      "tab": "CONTROLS",
+      "key": "mouseSensitivity",
+      "type": "range",
+      "def": 1,
+      "min": 0.4,
+      "max": 2,
+      "step": 0.1,
+      "scope": "both",
+      "label": "MOUSE SENSITIVITY",
+      "desc": "Aim smoothing scale for mouse play (and camera look speed in 3D parkour)."
+    },
+    {
+      "tab": "CONTROLS",
+      "key": "invertLookY",
+      "type": "bool",
+      "def": false,
+      "scope": "3d",
+      "label": "INVERT LOOK Y",
+      "desc": "Flip vertical look in the 3D build."
+    },
+    {
+      "tab": "CONTROLS",
+      "key": "fov",
+      "type": "range",
+      "def": 78,
+      "min": 50,
+      "max": 110,
+      "step": 1,
+      "scope": "3d",
+      "label": "FIELD OF VIEW",
+      "desc": "3D camera field of view in degrees."
+    },
+    {
+      "tab": "CONTROLS",
+      "key": "cameraMode",
+      "type": "enum",
+      "def": "side",
+      "options": [
+        "side",
+        "chase"
+      ],
+      "scope": "3d",
+      "label": "RUNNER CAMERA",
+      "desc": "Side view or behind-the-shoulder chase cam in the 3D runner."
+    },
+    {
+      "tab": "DEBUG",
+      "key": "perfOverlay",
+      "type": "bool",
+      "def": false,
+      "scope": "both",
+      "label": "PERFORMANCE MONITOR",
+      "desc": "Optional live overlay with FPS, frame time, memory, entity counts and scan cost. F3 toggles it."
+    },
+    {
+      "tab": "DEBUG",
+      "key": "devOverlay",
+      "type": "bool",
+      "def": false,
+      "scope": "both",
+      "label": "DEVELOPER DIAGNOSTICS OVERLAY",
+      "desc": "Advanced technical overlay: game state, entities, loaded modules/assets, collision data and runtime errors. F5 toggles it."
+    },
+    {
+      "tab": "DEBUG",
+      "key": "collisionDebug",
+      "type": "bool",
+      "def": false,
+      "scope": "2d",
+      "label": "COLLISION DIAGNOSTICS",
+      "desc": "Draws collision boxes for platforms, props, the player, enemies and bullets, and flags collision anomalies."
+    },
+    {
+      "tab": "DEBUG",
+      "key": "diagInterval",
+      "type": "enum",
+      "def": 30,
+      "options": [
+        0,
+        15,
+        30,
+        60,
+        300
+      ],
+      "scope": "both",
+      "label": "AUTO FILE SCAN INTERVAL",
+      "desc": "Seconds between automatic integrity scans while the game runs (0 = manual scan only). The scan skips hidden tabs and never overlaps itself."
+    },
+    {
+      "tab": "DATA",
+      "key": "_exportSave",
+      "type": "action",
+      "scope": "both",
+      "label": "EXPORT SAVE DATA",
+      "desc": "Download settings, records and the run checkpoint as one JSON bundle."
+    },
+    {
+      "tab": "DATA",
+      "key": "_importSave",
+      "type": "action",
+      "scope": "both",
+      "label": "IMPORT SAVE DATA",
+      "desc": "Restore a previously exported bundle. Current data is validated first."
+    },
+    {
+      "tab": "DATA",
+      "key": "_clearRecords",
+      "type": "action",
+      "scope": "both",
+      "label": "CLEAR RECORDS",
+      "desc": "Erase best scores (campaign + all lab modes). Settings stay untouched."
+    },
+    {
+      "tab": "DATA",
+      "key": "shareData",
+      "type": "bool",
+      "def": true,
+      "scope": "both",
+      "label": "SHARE PERFORMANCE DATA",
+      "desc": "Send anonymous frame timing, errors and gameplay events to Glitchless. Off stops all collection at once."
+    }
+  ]
+}

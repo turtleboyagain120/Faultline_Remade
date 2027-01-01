@@ -1,0 +1,222 @@
+{
+  "version": "2.0.0",
+  "project": "FAULTLINE: REMADE",
+  "generated": "2026-12-30",
+  "entries": [
+    {
+      "file": "index.html",
+      "title": "2D build - full shell, campaign, lab, diagnostics",
+      "scripts": [
+        "js/engine.js",
+        "js/diagnostics.js",
+        "js/audio.js",
+        "js/animation.js",
+        "js/rules.js",
+        "js/world.js",
+        "js/combat.js",
+        "js/game.js",
+        "js/ai.js",
+        "js/modes.js",
+        "js/ops.js",
+        "js/speedrun.js",
+        "js/profile.js",
+        "js/shop.js",
+        "js/story.js",
+        "js/guide.js",
+        "js/custom.js",
+        "js/vault.js",
+        "js/hud.js",
+        "js/shell.js"
+      ],
+      "styles": [
+        "styles.css"
+      ],
+      "assets": [
+        "assets/textures/icon.png",
+        "assets/textures/title_logo.png"
+      ]
+    },
+    {
+      "file": "index3d.html",
+      "title": "3D build - Skyway Runner + SKYWAY PARKOUR (5 stages, 2 unlock after STORY MODE; PlayCanvas + WebGL2, built-in fallback)",
+      "scripts": [
+        "js/engine.js",
+        "js/diagnostics.js",
+        "js/audio.js",
+        "js/glmath.js",
+        "js/hero3d.js",
+        "js/profile.js",
+        "js/shop.js",
+        "js/game3d.js",
+        "js/fps3d.js",
+        "js/ops.js"
+      ],
+      "styles": [
+        "styles.css"
+      ],
+      "assets": [
+        "assets/textures/icon.png",
+        "assets/models/RobotExpressive.glb"
+      ]
+    },
+    {
+      "file": "online.html",
+      "title": "ONLINE 1V1 - local-first deterministic duel, WebRTC via PeerJS Cloud, encrypted EMQX/HiveMQ relay fallback",
+      "scripts": [
+        "vendor/peerjs.min.js",
+        "vendor/mqtt.min.js",
+        "vendor/tweetnacl.min.js",
+        "js/rules.js",
+        "js/online.js"
+      ],
+      "styles": [
+        "styles.css"
+      ],
+      "assets": [
+        "assets/textures/icon.png"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "file": "js/engine.js",
+      "global": "FAULTLINE.engine",
+      "purpose": "boot shell, settings store, input (kb/mouse/touch/gamepad), perf governor, storage"
+    },
+    {
+      "file": "js/diagnostics.js",
+      "global": "FAULTLINE.diagnostics",
+      "purpose": "structured error log, 6-tab diagnostics panel, save export/import"
+    },
+    {
+      "file": "js/audio.js",
+      "global": "FAULTLINE.audio",
+      "purpose": "procedural WebAudio synthesis - music sequencer + SFX bank (zero audio files)"
+    },
+    {
+      "file": "js/animation.js",
+      "global": "FAULTLINE.animation",
+      "purpose": "Animation Lab, shared rig semantics, frame analyzer, embedded dataset"
+    },
+    {
+      "file": "js/world.js",
+      "global": "FAULTLINE.world",
+      "purpose": "seeded streaming rooftops, archetypes, parallax city, weather, pickups"
+    },
+    {
+      "file": "js/combat.js",
+      "global": "FAULTLINE.combat",
+      "purpose": "weapons, bullets, enemy AI roles, Verlet ragdolls via the shared rig, blood"
+    },
+    {
+      "file": "js/game.js",
+      "global": "FAULTLINE.game",
+      "purpose": "player controller, camera, HUD, scoring/style/overdrive, Evil Twin, checkpoints, post-FX"
+    },
+    {
+      "file": "js/ai.js",
+      "global": "FAULTLINE.ai",
+      "purpose": "AI autopilot: state-driven navigation, combat, recovery and difficulty-aware decisions"
+    },
+    {
+      "file": "js/modes.js",
+      "global": "FAULTLINE.modes",
+      "purpose": "the ten experimental modes: rules, ticks, overlays, isolated records"
+    },
+    {
+      "file": "js/ops.js",
+      "global": "FAULTLINE.ops",
+      "purpose": "live file scanner, Quick Repair/rollback client, perf/dev overlays, session stats + review, version check"
+    },
+    {
+      "file": "js/speedrun.js",
+      "global": "FAULTLINE.speedrun",
+      "purpose": "speedrun mode: fixed-seed categories, millisecond timer, splits, PBs, history, practice sections, diagnostics"
+    },
+    {
+      "file": "js/profile.js",
+      "global": "FAULTLINE.profile",
+      "purpose": "XP (balance capped at 20,000), story progress, unlock chain, shop inventory, run-only powerup bonus, 2-slot enemy-drop power-up belt (add/select/dropSelected, merged into bonus()), localStorage + IndexedDB + launcher /api/profile persistence (autosave ~1 s); shared by both builds; RESET ALL PROGRESS + recovery save (fl3:recovery + /api/recovery) + warning dialog"
+    },
+    {
+      "file": "js/shop.js",
+      "global": "FAULTLINE.shop",
+      "purpose": "shared by both builds: XP SHOP screen (2D) - 20 powerups (750-2,500 XP), own 6 / equip 2, animated canvas preview, one-run consumption; power-up item table (item/fxOf) also feeds enemy power-up drops in 3D"
+    },
+    {
+      "file": "js/story.js",
+      "global": "FAULTLINE.story",
+      "purpose": "2D only: STORY MODE - 10 sessions with animated 2D briefings, lore, mini lessons, tips and unlock celebration overlays"
+    },
+    {
+      "file": "js/guide.js",
+      "global": "FAULTLINE.guide",
+      "purpose": "2D only: THREAT & ARSENAL GUIDE inside EXTRAS (opens after STORY MODE) - live stats and counters for all 17 enemy roles and how all 15 weapons work with pros and cons, read from combat.ROLES/WEAPONS/WEAPON_ORDER"
+    },
+    {
+      "file": "js/custom.js",
+      "global": "FAULTLINE.custom",
+      "purpose": "2D only: ULTIMATE CUSTOM ROOF (unlocks after STORY MODE is complete + 5 cleared SPEEDRUN sessions) - #customRoofScreen with 17 enemy level sliders (1-99), 7 presets, saved levels, level-weighted spawn rolls, NIGHT CLEARED result when the EVIL TWIN falls"
+    },
+    {
+      "file": "js/vault.js",
+      "global": "FAULTLINE.vault",
+      "purpose": "2D only: THE VAULT (secret DLC, hidden until the ULTIMATE CUSTOM ROOF night is cleared with all 17 enemy roles at level 99) - #vaultScreen with 20 extra campaign trials (twists + goals, merged into campaign rules), THE FAULTLINE BOOK (5 lore pages), 3 secret gifts (GILDED RUNNER suit, AURORA NIGHT menu sky, ARCHIVIST'S AEGIS armor shard), secret reveal screen and the runtime-created menu button"
+    },
+    {
+      "file": "js/hud.js",
+      "global": "FAULTLINE.hud",
+      "purpose": "2D only: universal in-run HUD controller (#hud.hud2d) - validates and renders HP/defense/status, score/combo, weapon/ammo/reload, power belt, context title (mode, story objective, loop), boss bar, mode meter, style rank, weather alert and FPS from live game state; writes only changed DOM values and hides every contextual piece when its state does not exist"
+    },
+    {
+      "file": "js/shell.js",
+      "global": "FAULTLINE.shell",
+      "purpose": "intro, main menu, experiments flow, settings UI, pause, death screens; guarded menu buttons for the unlock chain"
+    },
+    {
+      "file": "js/glmath.js",
+      "global": "FAULTLINE.glmath",
+      "purpose": "3D math (mat4/vec3/ray) for the raw-WebGL builds"
+    },
+    {
+      "file": "js/hero3d.js",
+      "global": "FAULTLINE.hero3d",
+      "purpose": "3D only: pre-made CC0 hero (RobotExpressive.glb) for Skyway Runner and Skyway Parkour - GLB player with clip playback and cross-fades, CPU skinning, own lit shader drawn at the end of game3d.flush(); box hero stays as fallback"
+    },
+    {
+      "file": "js/game3d.js",
+      "global": "FAULTLINE.game3d",
+      "purpose": "3D renderer + 3D menu + Skyway Runner (guards/drones/elites/twin): pre-made CC0 robot hero (RobotExpressive.glb via hero3d.js; box drawHero3 fallback), per-role health/speed/gun/power-up drops, GUNS table, 2-slot power-up belt controls + HUD, parkour mode wiring and 3D records"
+    },
+    {
+      "file": "js/fps3d.js",
+      "global": "FAULTLINE.fps3d",
+      "purpose": "SKYWAY PARKOUR: third-person 3D parkour platformer (5 stages - STORM GALLERY and ZERO-G KEEP unlock after STORY MODE; wall-run, wall-jump, double jump, air dash, slide, mantle, medals; pre-made CC0 robot hero drawn by hero3d.js from pre-made clips, old box drawHero as fallback)"
+    },
+    {
+      "file": "js/rules.js",
+      "global": "FAULTLINE.rules",
+      "purpose": "ONE shared rules module: weapon table + player movement constants read by single-player combat.js/game.js, plus the deterministic fixed-step 60 Hz ONLINE 1V1 duel simulation, input validation, line-of-sight hitscan, arena bounds and canonical state hash; also loaded by the private Node local host tool"
+    },
+    {
+      "file": "js/online.js",
+      "global": "FAULTLINE.online",
+      "purpose": "ONLINE 1V1 client (online.html only): room code/invite link with key in the fragment, NaCl secretbox encryption, PeerJS Cloud WebRTC direct path (STUN only, 5 s limit), EMQX then HiveMQ public MQTT WSS relays, encrypted input/hash/final exchange, replay/wrong-room/decrypt rejections, hash-mismatch void, mid-match transport failover with checkpoint resync, deterministic canvas render"
+    }
+  ],
+  "dataRegistries": {
+    "data/manifest.json": "asset catalog + sha256 checksums + animation resources (consumed by launcher check and the Diagnostics RESOURCES tab)",
+    "data/dependencies.json": "this file - module/entry registry (verified by launcher check)",
+    "data/settings-defaults.json": "settings schema dumped from js/engine.js (launcher check verifies parity)",
+    "data/modes.json": "experiment metadata dumped from js/modes.js (launcher check verifies parity)",
+    "data/errors.json": "historical found-and-fixed error registry",
+    "data/repairs.json": "repair procedures consumed by launcher repair",
+    "data/version.json": "version registry dumped from module versions (launcher version)",
+    "data/tips.json": "loading-screen tips dumped from js/engine.js",
+    "data/balance.json": "weapon/role balance table dumped from js/combat.js"
+  },
+  "runtimeArtifacts": {
+    "backups": "zip archives, analysis reports and quarantine (created by launcher backup/analyze/repair)",
+    "saves": "exported save bundles placed here for launcher backup"
+  }
+}

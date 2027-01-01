@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "generated": "2026-12-30",
+  "quarantineDir": "backups/quarantine",
+  "backupRetention": 5,
+  "description": "Safe repair procedures executed by python launcher.py repair. Nothing here deletes user data; replaced or corrupt files are quarantined with a timestamp and can be restored from a backup archive.",
+  "procedures": [
+    {
+      "id": "quarantine-corrupt-registries",
+      "description": "Scan the data/ registries; move any file that fails JSON parsing into the quarantine. The game keeps running - runtime prefers its embedded copies - and launcher check will report exactly which registries need regenerating.",
+      "registries": ["manifest.json", "dependencies.json", "settings-defaults.json", "modes.json", "errors.json", "repairs.json", "version.json", "tips.json", "balance.json"]
+    },
+    {
+      "id": "rebuild-report",
+      "description": "Rebuild backups/reports/analysis_report.json with the offline frame analyzer (identical math to the in-browser Animation Lab)."
+    },
+    {
+      "id": "prune-backups",
+      "description": "Keep only the newest backupRetention zip archives in backups/."
+    }
+  ]
+}

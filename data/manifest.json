@@ -1,0 +1,1984 @@
+{
+  "version": "1.0.0",
+  "project": "FAULTLINE: REMADE",
+  "generated": "2026-12-31",
+  "fileCount": 180,
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 145595,
+      "sha256": "6acdb4adb9d4945b1ff1c5806a0086cbce063947db2838043a916833565e6d94",
+      "role": "entry / root document"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11690,
+      "sha256": "fd181da4e67d65afe36d502ae09ec8c37b386c1da77c7376a588eba51e9de6be",
+      "role": "entry / root document"
+    },
+    {
+      "path": "README.md",
+      "bytes": 40107,
+      "sha256": "d65656f31636c1bd9d2054faa824e9b55371bc0199942b1c823ce2c4f2ca9874",
+      "role": "entry / root document"
+    },
+    {
+      "path": "TEST_REPORT.md",
+      "bytes": 140991,
+      "sha256": "a2e358fd1dcf8d497fe3a0e4773cb8e4135ca29b79980a5af257c9aa24045f3d",
+      "role": "entry / root document"
+    },
+    {
+      "path": "animation/frames/ambient.csv",
+      "bytes": 11837,
+      "sha256": "7e608ece592bd44c1c8b21fc73cbe61b7ae2cb21633bcef724adb3c6547936f8",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/boss_moves.csv",
+      "bytes": 11776,
+      "sha256": "6d1095195ba57950807d68f490eb14af31287598a9957b9b07c8939204381d5b",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/enemy_down.csv",
+      "bytes": 12180,
+      "sha256": "5396ce708aec75cf5b8b33b68aa18e9d452222d4182f82272b7ad0ea1c84c811",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/enemy_locomotion.csv",
+      "bytes": 14057,
+      "sha256": "5116750dd09a8a19220296f466eba866ef8457883f7ddfc41c7557b100a24301",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/enemy_states.csv",
+      "bytes": 9559,
+      "sha256": "83a78bc8b6e1ea7bac96f90a159b4969855707832e47ac06517682dc88891cc4",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/hero_actions_a.csv",
+      "bytes": 19893,
+      "sha256": "baa40b134596d2069e80cd38d0c7d42839f338f5c5ff339e8389f43db0298d91",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/hero_actions_b.csv",
+      "bytes": 13866,
+      "sha256": "5ce1c4181571b10357dd42663408ca42f6a9d607ba03c061c8ca8fba2f2a2662",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/hero_combat.csv",
+      "bytes": 11188,
+      "sha256": "77090370f50b4f90497347e835d50897b888faba68bde752362b529588724407",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/hero_locomotion_a.csv",
+      "bytes": 23745,
+      "sha256": "75c0691b9826b8d820bb2b2320a11f57008354bd890c43dc933702ce426f99af",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/hero_locomotion_b.csv",
+      "bytes": 15451,
+      "sha256": "a0f1d032edc51b7b7af7e8fb1841c39fa0dd75926dec2b8607c53d4483aaa3ab",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/sheet_blood.png",
+      "bytes": 524,
+      "sha256": "31e2ab72879eb6f1ed412d4dfed757f0f2052ae609f6bf6437c07b63435746d1",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/sheet_fx_impact.png",
+      "bytes": 648,
+      "sha256": "5f5af5e098bf7cbbe3adeaea42d6d205ce6b8350ac035facd2786a655d40948a",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/sheet_fx_muzzle.png",
+      "bytes": 887,
+      "sha256": "c666ac3debab3a29b04b85710c55e52f7a1f7b29d729031f1753ddf827962ca0",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/sheet_hero_run.png",
+      "bytes": 1233,
+      "sha256": "cac7d39fcc03d08aa8df9c00408ee39e4f822ffe77dbf69d352c56013bcf6370",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "animation/frames/sheet_pickups.png",
+      "bytes": 643,
+      "sha256": "79c7f4a9e0df862409c93e51104d1cc85c29c55f990737adaf6f6bce958ef06f",
+      "role": "animation dataset (30 registered resources)"
+    },
+    {
+      "path": "assets/audio/README.txt",
+      "bytes": 12281,
+      "sha256": "6bc1c64a852acf6248ea0a2ec4cb564480d4b3bcf5eacdf529e5d0de7181fd7c",
+      "role": "real audio asset (README + UI accept sample)"
+    },
+    {
+      "path": "assets/audio/menu_accept_victorium183.wav",
+      "bytes": 53064,
+      "sha256": "c456d7d8877638add42b1f27d30200e37696af5046216068c6b6bc867abe51a7",
+      "role": "real audio asset (README + UI accept sample)"
+    },
+    {
+      "path": "assets/audio/music/m_boss_urban_battle.mp3",
+      "bytes": 1972810,
+      "sha256": "9365b669311a7e6fdbcc76136fab9494060b1af68948926498ebe478f0432a59",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_boss_urban_battle.ogg",
+      "bytes": 1966194,
+      "sha256": "8f403abb5bdd0b965e87392f4fabe420b8b3442daec48ee718d3decc9f2a457b",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_combat_open_warfare.mp3",
+      "bytes": 1784728,
+      "sha256": "2e4aa031d7fc758236a4004eb59848d9aa4d7dc8f0f2a5bb93e1332b2d4fab97",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_combat_open_warfare.ogg",
+      "bytes": 1893349,
+      "sha256": "30ab0d2e4ac454f8624682273ab5aac7f4fda36dfd8a10bd5942ae108b57d75b",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_custom_tense_future.mp3",
+      "bytes": 922478,
+      "sha256": "adbe65187b7ad0434664a9e0e0dc049b8f5eb6cb9fd320dad4cf5050323d8730",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_custom_tense_future.ogg",
+      "bytes": 985474,
+      "sha256": "085f5442289ddd29cbea9fc674fc434bcb2c81037b5da3e86fd0419c6a41ccb8",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_lab_corrupt_data_stream.mp3",
+      "bytes": 2991376,
+      "sha256": "6dad2b41eb802edf8f75c68eee3e005ac8c137fb6994e1eab0af8b9eef59408c",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_lab_corrupt_data_stream.ogg",
+      "bytes": 2437086,
+      "sha256": "3573e35357c8cd248a6dc23aee630e3c53c833908325bc8e1eea04092af8979a",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_menu3d_lost_in_the_snow_wave.mp3",
+      "bytes": 2713016,
+      "sha256": "9e72e515924ebff15081eb549951c1c19e2c2a378d8650f31ad3e8d21cc62a41",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_menu3d_lost_in_the_snow_wave.ogg",
+      "bytes": 2695899,
+      "sha256": "07d222bff0bc86fb9637c06030fafc06cca89c05a8d6d8b8e56a0b8ae265cbcf",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_menu_synthwave.mp3",
+      "bytes": 3026067,
+      "sha256": "6291f84f5716ee784b199dbaff47798bff45ade855bc1d65eb33b1d40bd1ffad",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_menu_synthwave.ogg",
+      "bytes": 3138634,
+      "sha256": "b28b26099a2426f689fc05907df83e49391824f16b256c68f34bbb7818078fe4",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_parkour3d_virtual_rush.mp3",
+      "bytes": 2529950,
+      "sha256": "968e036d5e276bfdd392b6d955727c81ce6c1cf7c6a9421616cb885f1d0dffcc",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_parkour3d_virtual_rush.ogg",
+      "bytes": 2752423,
+      "sha256": "7bafdf8d2c2ebb21cd806e313b2aa19108199202a93ecc5dd47c94189c9a8dd1",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_runner3d_chase.mp3",
+      "bytes": 1477529,
+      "sha256": "81f46dd211260bc928bee3f9c2faffe4d68e6a0262e12166af3c1dd14a53a01e",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_runner3d_chase.ogg",
+      "bytes": 1573542,
+      "sha256": "666177edf532eb43d678ffee36f045dd05fc862884bd262ab0f7716071d58c3e",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_speedrun_hot_roadway.mp3",
+      "bytes": 1872918,
+      "sha256": "4a103c3e9e8547eea77991ebe439b2bc296c3f8fc6ca9a297bfdd1086b1eee60",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_speedrun_hot_roadway.ogg",
+      "bytes": 1862077,
+      "sha256": "1e654cce9c7606d0012e1d3ed5e6e5e2a3b485c917b41f3de8029c3667d2f40d",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_story_space_graveyard.mp3",
+      "bytes": 4957456,
+      "sha256": "0fc42c8f73c96c3abf8f9fb8e14dfb2d56a78bc17770080321eee907a31a0405",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_story_space_graveyard.ogg",
+      "bytes": 3169247,
+      "sha256": "87cefa924c9bffe7da5418b2658bef36c829eabc3d30f27dccf8749589d6907d",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_vault_gravity_turn.mp3",
+      "bytes": 2789502,
+      "sha256": "cfd87232766825ee460df8f94dec84140efa303e722996f76195819d0ccbfe2e",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/music/m_vault_gravity_turn.ogg",
+      "bytes": 2515599,
+      "sha256": "2d27d4baf0387a98e9b0b36674e15e30262d2948e9f1c1e0afdf189ecb48adc1",
+      "role": "CC0 section music (OGG primary + MP3 fallback)"
+    },
+    {
+      "path": "assets/audio/sfx/boss_roar.ogg",
+      "bytes": 16503,
+      "sha256": "68de5935721fd6c049ba139811fae2ce4611b81c5157a377591a60612bfef085",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/dash.ogg",
+      "bytes": 12441,
+      "sha256": "ef52b80330c241aad96786c7ff0d6edcad46409ca2f01e5b5aad94b36c8433f3",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/dry_click.ogg",
+      "bytes": 5723,
+      "sha256": "9da4cb6789f2ba89d1d4a46366ace3830aba73f805012c4a312890e50dafa7fb",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/explosion.ogg",
+      "bytes": 29480,
+      "sha256": "eeb9195606392a6073fc21fcec639d44c5bd6bab087b339eb610fb4877b6b58b",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/glass.ogg",
+      "bytes": 7091,
+      "sha256": "8d53082ab545ed272e5f18b6211d99473dba4edcc52f3ccfecea754655efe38b",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/gun_pistol.ogg",
+      "bytes": 15105,
+      "sha256": "a26096ae10889298776afa1222afac36069c4511865958a7a635b72e85c7a49b",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/gun_rifle.ogg",
+      "bytes": 15300,
+      "sha256": "7c709a379e05aea5e862038f6cf1193ea2e5f49083252b9a0860be5d39524af5",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/gun_shotgun.ogg",
+      "bytes": 16700,
+      "sha256": "5549b836cf5201f34976ff3140d7b02af9f21e5283ddd8549f7430e7f93757c7",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/gun_smg.ogg",
+      "bytes": 10696,
+      "sha256": "037d0283b658e29597d3fbe23e1cb03c48d01c6c9d84b97514e140ca52db9402",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/hit.ogg",
+      "bytes": 9575,
+      "sha256": "3fcf039859020f4465b41d4cac4a75167bbb4dbc6920720da78df5cced9da9f3",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/land.ogg",
+      "bytes": 10526,
+      "sha256": "667a4fae0f741b96dc345787a8346d7616893fd5d60bf3132686d25832c88804",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/overdrive.ogg",
+      "bytes": 18268,
+      "sha256": "22a245fafa118aabc79873816f380bae43627675db279aac054a0d47580926f2",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/pickup.ogg",
+      "bytes": 5723,
+      "sha256": "f001ffed93b419615bb7b2e2a77127f8306267d1cdcbce698e826701533107b4",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/punch.ogg",
+      "bytes": 8660,
+      "sha256": "ef4bf38ae6a04e58f524d75e6ead792a0237b77e8dd9feb48a3e442f394b6d08",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/ragdoll.ogg",
+      "bytes": 12695,
+      "sha256": "a495324ec5aafe691648d4b646b15b88f58ab90d3a7ca8361e436a170660a76a",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/reload.ogg",
+      "bytes": 26097,
+      "sha256": "2c3108aed3d3d984c5c00f3a3c1311f3fcbd2e4dc3941757c87fef1700b4864c",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/audio/sfx/thunder.ogg",
+      "bytes": 41948,
+      "sha256": "f19e57374d4316f9b6ca015a78b0923dee3b642d2e92b532213df2f5d4edb220",
+      "role": "real sample SFX (CC0; gunshots CC-BY 3.0)"
+    },
+    {
+      "path": "assets/models/RobotExpressive.glb",
+      "bytes": 463988,
+      "sha256": "047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319",
+      "role": "CC0 pre-made 3D character model (glTF binary)"
+    },
+    {
+      "path": "assets/original-bundle/README-ASSET-MAP.md",
+      "bytes": 2137,
+      "sha256": "c2b9ad7a786f53f380c0a9e827b04821dad1d39798ea1f7a490c25c95b0591d2",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/README-EDITING-TIPS.md",
+      "bytes": 1482,
+      "sha256": "d942ae08d1bb617979ce30ee0f7baa0689dcc7742abd9765f1f88e9df9b70979",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/README-FORK-NOTES.md",
+      "bytes": 1445,
+      "sha256": "62afce2d424c35fcd1b4bffaed7b87580caf3fe1497427e5f5ce192fe702e909",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/README-IDEAS.md",
+      "bytes": 1630,
+      "sha256": "c521ae49a18a8b6c9c95ec8ef5c98ee325873a754ca709b1792a4f9429e9c3ac",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/README-STYLE-GUIDE.md",
+      "bytes": 1735,
+      "sha256": "c9647a0fc905efa42c2055b9d73eb21607acddcdc0433f2bcb2373c31d8bdae5",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/README.md",
+      "bytes": 3798,
+      "sha256": "65ef053b1ea902e73db1a84a55e067c1e7f42926dbe5ffc3cb6d377f1bf7b235",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/ammo-crate.svg",
+      "bytes": 848,
+      "sha256": "cbace39923a183cebf763a5f906af322730ee919a7ca2940714e8fd228055bf7",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/ar-rifle.svg",
+      "bytes": 741,
+      "sha256": "2ae57827cb8d1cf6f64ff05a4f274591b8c0bb35e40d50f0ac9e6099822057f6",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/armor-shard.svg",
+      "bytes": 787,
+      "sha256": "6224e7bdbe8fe147bf7ab9bbc954258baa1a098128ebb1b484a583aa22651f8d",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/boss-core.svg",
+      "bytes": 830,
+      "sha256": "7d07941f2d33ec24082af4202a9a0f75f64d12249a50b7a2be98012e0499bce2",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/boss-twin.svg",
+      "bytes": 1061,
+      "sha256": "75187d7a5d9c2930a09992524b73dc2b8014b5c5667f69a62dadb5363298f5ef",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/bullet-trail.svg",
+      "bytes": 742,
+      "sha256": "9d53462941d36ec738215c0bc6794099452c3a5447fa2e933e4c385d577a5268",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/button-prompt-a.svg",
+      "bytes": 650,
+      "sha256": "3cdcb53a5ff7b755c07d14993117f256e09a68e8f23500c34d0c74a2db60eda2",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/button-prompt-rt.svg",
+      "bytes": 694,
+      "sha256": "4a3e491c6d55b4b53c066a68a981bfda43dbff1c4e83321ce9cff5cbcdd7014b",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/cable-car.svg",
+      "bytes": 832,
+      "sha256": "86bc0eb3e0404ece3e28b8aa7931ab426d6d4e0f18e862d33978b25af0889a40",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/checkpoint-flag.svg",
+      "bytes": 772,
+      "sha256": "2732e2454cbc506f0b302f6e7e591679b685413433f0891ee1ddba6a4c91d2ba",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/coin-pickup.svg",
+      "bytes": 699,
+      "sha256": "be9e7ffac4eb6023a16183bfabf6bd770b92402d2bc4fdd52f30abfd116c74db",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/combo-badge.svg",
+      "bytes": 777,
+      "sha256": "15e21faa257705c3073245ca441927c2c67c988759af4c91c8294254d34ae426",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/cyan-runner-air-strafe.svg",
+      "bytes": 837,
+      "sha256": "7c493f7dbc9fccaaa6f366b72231187b870dfe2d177d597aa95b5810d4409e52",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/cyan-runner-dash.svg",
+      "bytes": 905,
+      "sha256": "6b330bca0e08a14dad655536106f879c0ac1af4015213b6906df2a0a31e59908",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/cyan-runner-slide.svg",
+      "bytes": 857,
+      "sha256": "d1e7e517137fd925ecc848e6d36c020d4cad0aee69c7fb3b2cafa0eeb8305503",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/cyan-runner.svg",
+      "bytes": 857,
+      "sha256": "3d5df2e0a18468f884a2a13f58f5913e63b9c76b1a6c9553022d3764166fc0f2",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/drone.svg",
+      "bytes": 871,
+      "sha256": "5757a15c26a7ec65482a7b29c2c229a840f1ab1e32dd290fd94daa9e5d1c1967",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/explosion-ring.svg",
+      "bytes": 857,
+      "sha256": "1a9bfeb453441953a39fb81b3e072f6c0781f222f646589d45d64dc63573129f",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/faultline-logo.svg",
+      "bytes": 814,
+      "sha256": "97824c3768051bf3f5dd4fb4e685374c5dfa8eb33357ed8ee8f65756458e3612",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/gamepad-diagram.svg",
+      "bytes": 1009,
+      "sha256": "06733361c81541683dbb58a4430c2255c89ca1c67b4c7537116ed18b4aa6d885",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/grapple-hook.svg",
+      "bytes": 907,
+      "sha256": "8a8a25e8f803c58ae03cce1e72970e31caa16ea35204f2a9f1d9ee66252e8e15",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/heart-icon.svg",
+      "bytes": 599,
+      "sha256": "475b9e11e16dee2fd62cc7654b9bb27d03f580b893267195189b41d7e2004e0b",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/hit-spark.svg",
+      "bytes": 712,
+      "sha256": "50c6ad860993895572a8e892043d986429372eebc37b8d3f4e5c61ddf37e306f",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/mild-hit-drops.svg",
+      "bytes": 820,
+      "sha256": "8b2c31c41a1fb13b001cc39cd1b2482b11723f556815ac29f9623c3f30d51dc2",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/orange-elite.svg",
+      "bytes": 884,
+      "sha256": "7f76c26acd58de74c34a032019dd0194b510c894ebbf70c1a9a5d68d4fcc2e89",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/pistol.svg",
+      "bytes": 661,
+      "sha256": "45d57a43649b4d800e025b12a3de11d451b19f32308d3b215563db31c895e8c5",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/power-cube.svg",
+      "bytes": 759,
+      "sha256": "71bc8292ea480eb6b811678076c33f1e796578655fa058dcc07a22757aef6d6c",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/radio-antenna.svg",
+      "bytes": 784,
+      "sha256": "783b9ed800502d5f3d2391bd588b5e67d6578ffa32f321cf7b978919ae422cb8",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/rain-streaks.svg",
+      "bytes": 623,
+      "sha256": "e72526a227590108cdad9061e62b8dce0604739fe48401543bbed4eeef10f047",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/red-soldier.svg",
+      "bytes": 868,
+      "sha256": "08534b73ea07fff22acd0dd949ec8a07e308d5568ddf554bf56f89e57f643eff",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/rooftop-platform.svg",
+      "bytes": 671,
+      "sha256": "e1fdebbd2023155d164eb9c9aadab8bf477c31ac9ceb06050f59ce8541236dc1",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/rooftop-vent.svg",
+      "bytes": 693,
+      "sha256": "416063f50ad1263186c8d1ec66dad7b3082a7e7bcb70e7749466da24a26a4a3a",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/shield-icon.svg",
+      "bytes": 714,
+      "sha256": "dcd43b4ede5700b25ae68ef34fd0be287bd66bd30a9a7b270b18a0a057c279f2",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/shotgun.svg",
+      "bytes": 742,
+      "sha256": "7a6713bb64cdeb33ab8768efbcb1ffaff5cdbef0ef11a50442e1c838e6963f85",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/skyline-tile.svg",
+      "bytes": 1087,
+      "sha256": "b3a596b1dad89f0dea4959abc432c1f1a5afb4e3f25e77c99802bb020016dbd9",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/smg.svg",
+      "bytes": 693,
+      "sha256": "8581de821fe74a637b30bb519c7a3e7ada5ea99995c65b513fcd0aa2e45fd273",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/smoke-puff.svg",
+      "bytes": 624,
+      "sha256": "840ac43996159afdd2d0321c777a8c32a6d7114be6069f16d387a00549c6ae60",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/turret.svg",
+      "bytes": 871,
+      "sha256": "42b2f4d0cb75222a2d44a070bd47ca2dcb7b63977cbf758bd9a1c7a34d28ca64",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/warning-sign.svg",
+      "bytes": 759,
+      "sha256": "78014eb3993a479a8b36b1cb45fbef062271d85b20e9d51110f95111e654db7d",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/original-bundle/water-tower.svg",
+      "bytes": 773,
+      "sha256": "577be60f1f68111d9034dde27827a265d3e5673529abd5f45577137c13d313ce",
+      "role": "original FAULTLINE Beta 1 starter art bundle (Apache-2.0)"
+    },
+    {
+      "path": "assets/textures/README.txt",
+      "bytes": 2396,
+      "sha256": "76c9b7812d100492216c7a71258fcf382e96a18384c70f4058b539173157426c",
+      "role": "generated, CC0 or CC-BY 3.0 texture"
+    },
+    {
+      "path": "assets/textures/blood_13.png",
+      "bytes": 5637,
+      "sha256": "43e3b6f007511296d393ebe2d5da80568a66607d984cbf41e40e2ec8fdfccc4b",
+      "role": "generated, CC0 or CC-BY 3.0 texture"
+    },
+    {
+      "path": "assets/textures/blood_16.png",
+      "bytes": 87928,
+      "sha256": "7b9e4cfdd3c04ba8dca62a499a5a40de6d75983912999cedb6f32415d4e206b0",
+      "role": "generated, CC0 or CC-BY 3.0 texture"
+    },
+    {
+      "path": "assets/textures/blood_18.png",
+      "bytes": 262153,
+      "sha256": "6a4b075fa5baf71a19952b94385f42b35da23c38170b5a2fd4ff42b810004ae1",
+      "role": "generated, CC0 or CC-BY 3.0 texture"
+    },
+    {
+      "path": "assets/textures/cover.png",
+      "bytes": 27840,
+      "sha256": "2950877bca2bd68d30825746f152576f9981ed23f317a2b4f1b1a724b349016c",
+      "role": "generated, CC0 or CC-BY 3.0 texture"
+    },
+    {
+      "path": "assets/textures/icon.png",
+      "bytes": 636,
+      "sha256": "ee8a3fa8fd4a9948e2f81c5f05f9e2a059b8e81b302d89274cc30bca13a055a5",
+      "role": "generated, CC0 or CC-BY 3.0 texture"
+    },
+    {
+      "path": "assets/textures/tex_asphalt_02.jpg",
+      "bytes": 731707,
+      "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+      "role": "generated, CC0 or CC-BY 3.0 texture"
+    },
+    {
+      "path": "assets/textures/tex_metal_plate.jpg",
+      "bytes": 692234,
+      "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+      "role": "generated, CC0 or CC-BY 3.0 texture"
+    },
+    {
+      "path": "assets/textures/title_logo.png",
+      "bytes": 92403,
+      "sha256": "388ac25c8416e0e18aaf4025630c113f59619b2abb06bc853bc7d0a69978fdeb",
+      "role": "generated, CC0 or CC-BY 3.0 texture"
+    },
+    {
+      "path": "credits.txt",
+      "bytes": 14268,
+      "sha256": "cfcbc26cac3d243e48e1348621c2794fb18cddaa3cde3f51430cdf2b1048cc42",
+      "role": "entry / root document"
+    },
+    {
+      "path": "data/balance.json",
+      "bytes": 9765,
+      "sha256": "be012ba0ef175090086d9b070d121f512eb79883a29647853390d6d82fe2e37f",
+      "role": "data registry"
+    },
+    {
+      "path": "data/dependencies.json",
+      "bytes": 9883,
+      "sha256": "e15263648bb30860b28d699925bd434b4ce0cb338e1a6d0351c1b4fdd4ddf06a",
+      "role": "data registry"
+    },
+    {
+      "path": "data/errors.json",
+      "bytes": 24420,
+      "sha256": "bccd47162fd3369c518b917328be113b09124102664ad89df72b1041c1376bf6",
+      "role": "data registry"
+    },
+    {
+      "path": "data/manifest.json",
+      "bytes": 68229,
+      "sha256": null,
+      "role": "data registry (dynamic - not checksummed)"
+    },
+    {
+      "path": "data/modes.json",
+      "bytes": 3719,
+      "sha256": "ccc45e2d36935148c4aa2c5a850328d948ee385c26cc3ae92dde24a25f6fbcff",
+      "role": "data registry"
+    },
+    {
+      "path": "data/repairs.json",
+      "bytes": 1159,
+      "sha256": "de435f47388027bab11c15b89e4b2f6aa6dad0b6693c84916ace74171104b9c6",
+      "role": "data registry"
+    },
+    {
+      "path": "data/settings-defaults.json",
+      "bytes": 13296,
+      "sha256": "0d71eeffade1bc61c31a3556d304ad20ea55835e5ecf81e5a8bf92af01a7651f",
+      "role": "data registry"
+    },
+    {
+      "path": "data/tips.json",
+      "bytes": 1192,
+      "sha256": "1614c2aa646c3f9878d34f4bb1e4b34d401ac2317c4b43d34d0473a746d46cbc",
+      "role": "data registry"
+    },
+    {
+      "path": "data/version.json",
+      "bytes": 788,
+      "sha256": "98abb4a5164a49e048f41c3eba1ef4c6d3409f891d4366319775100c2c634a1c",
+      "role": "data registry"
+    },
+    {
+      "path": "docs/ANIMATION.md",
+      "bytes": 6172,
+      "sha256": "8e22b3280b555ddead3d73d7370a075054bf3d41f94014bb5a2030c079a68291",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "bytes": 43218,
+      "sha256": "cd37f77294d35d409b0d5f423d4f6afabc66970e6a98710f76b3c41756d20cf5",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/CONTROLS.md",
+      "bytes": 12646,
+      "sha256": "c335ed49d150e01df38aa2f7ea8d414ff6150756b3a44c5ad26f84dd815e7db7",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/ONLINE.md",
+      "bytes": 14848,
+      "sha256": "51b79b5cea5cc682da12f968545b67a97692f29c2f71ef6ad9faef279ac02c93",
+      "role": "documentation"
+    },
+    {
+      "path": "docs/SIGNING.md",
+      "bytes": 7563,
+      "sha256": "b06f9d99a905e9429d2e7bae119f4892659955d1ef56cdb72b12a1cb207bd50a",
+      "role": "documentation"
+    },
+    {
+      "path": "index.html",
+      "bytes": 34379,
+      "sha256": "ff3e01250e204df8e510c4e78826c20c1113ff1ad2a45c84b535be3f3490cb33",
+      "role": "entry / root document"
+    },
+    {
+      "path": "index3d.html",
+      "bytes": 13560,
+      "sha256": "859375572bc7417cc9170c012dedc239c3795ba7019c8ce95b663b482b9e34b0",
+      "role": "entry / root document"
+    },
+    {
+      "path": "js/ai.js",
+      "bytes": 30093,
+      "sha256": "c417ac21bc4589885557fe530d9c8e05209cdf0bef4a53d32d766c8454860b69",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/animation.js",
+      "bytes": 196246,
+      "sha256": "cf7f7ce7346deace98701706138991b780521df48e71ff40032f2583248d20ff",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/audio.js",
+      "bytes": 62952,
+      "sha256": "9ed908d307c2e288c4ce03165cd15eaea2ef0168ca01987d4871f6d4047e1d76",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/combat.js",
+      "bytes": 107727,
+      "sha256": "eac165e6f63f9773bd774330808ceac3145bc9dc3d4282840dc9a55128721e1c",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/custom.js",
+      "bytes": 19062,
+      "sha256": "6c6131d5ce06dfefa257bf700f7ede0641936c576120e2feaded4f3c0f6538ee",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/diagnostics.js",
+      "bytes": 23953,
+      "sha256": "439fac2f18ece35e6747cc06eb7716eed3f5616ca13cbe4dfd77990dd325acd7",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/engine.js",
+      "bytes": 65235,
+      "sha256": "295707717a841c004e6a57415052c83ee7f5f64b1989d212aa83c1945e86dfcd",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/fps3d.js",
+      "bytes": 105615,
+      "sha256": "6243ab3d3a5f1b78c6f6718fdec2ea57a3cd3faddefb3d949d64197c8e835693",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/game.js",
+      "bytes": 112941,
+      "sha256": "220c1e972a9ce83710bb29ed5b272731dc1c37abfecc992ffb59f59f0aa8de90",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/game3d.js",
+      "bytes": 180306,
+      "sha256": "e3f76a223612a337b6b0ba49c9d02347282b6d61a42ede3434f7753520881df4",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/glmath.js",
+      "bytes": 4366,
+      "sha256": "f3a1953f81d6afb6ab99723770eb86845b2f05c26f2d7265eace2a8582e7166e",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/guide.js",
+      "bytes": 25958,
+      "sha256": "1fbb0e28f4f8836405bffb3842904765127a0c66894c2988e0fa1f70bd106b23",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/hero3d.js",
+      "bytes": 38803,
+      "sha256": "64bda00fed2d5710c71387f13db45d8f3c19d1439f7b235874afb306cf397382",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/hud.js",
+      "bytes": 17770,
+      "sha256": "23b5801ef9d2a3f5c793156f7ea575af4291bd42dfb845e553d46d5e39a59f7c",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/modes.js",
+      "bytes": 23397,
+      "sha256": "86bd7c7b02bb02f5606c1f14c859f3406e5267a342c0b37e9572c680a3f27bc1",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/online.js",
+      "bytes": 98799,
+      "sha256": "7e4dab76fe9ffbbc06784ae6e6cb442279f1b18ba816baac9de2178c01963a62",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/ops.js",
+      "bytes": 63215,
+      "sha256": "833e65b9ae33f21a64766d6ce21caa53b01e22ee76454aa72c3ee3b7a0415ddb",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/profile.js",
+      "bytes": 45007,
+      "sha256": "44f9269264591036cf4c435d48a9b2c61a695e540d2c4f021e1ea187237bd32c",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/rules.js",
+      "bytes": 28690,
+      "sha256": "917c04b39837ae1956478e815a1ebc813dae44f3ecd09db33baa3d9028011790",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/shell.js",
+      "bytes": 102264,
+      "sha256": "4a27dd33b95071a1313429766edbafc82dd2007eb987979df2816989d46ff3d1",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/shop.js",
+      "bytes": 20111,
+      "sha256": "6782cc798673fed107e5982e4e7a033f723b56b036cc0707430b8a44ddaf62d3",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/speedrun.js",
+      "bytes": 49100,
+      "sha256": "f8a44b63bdd075a1966e85b2820fff4c6c7a8b8a24a1669664da5c6cde32c65e",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/story.js",
+      "bytes": 48678,
+      "sha256": "ba56c094b1821ea0f93abed9a9d9d8800e0573ca2c59c470a4621fb46cab9866",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/vault.js",
+      "bytes": 37523,
+      "sha256": "8a728cf037f01d2668a00d25f2f62b2ad7f33f9d993392df29970d15a4f71b47",
+      "role": "primary game module"
+    },
+    {
+      "path": "js/world.js",
+      "bytes": 88403,
+      "sha256": "8e3f8e6bf05a5b3bc4e5285ce3318046b8cd50950bc89d60b639a9f72ff96dc4",
+      "role": "primary game module"
+    },
+    {
+      "path": "launcher.py",
+      "bytes": 49504,
+      "sha256": "793587168033addd14b0eb60b06363fd87f25f800f30e33c25477f0e4028cb4d",
+      "role": "entry / root document"
+    },
+    {
+      "path": "online.html",
+      "bytes": 11991,
+      "sha256": "59bdec4f363078ace9723f75e17cf3aa963822db0eff7210d4efc13a88c400b1",
+      "role": "entry / root document"
+    },
+    {
+      "path": "pc-requirements.html",
+      "bytes": 12072,
+      "sha256": "2ca2cc4550e64c1102adf62e3f508ac94a2ac7a96c4844867268911867db0411",
+      "role": "entry / root document"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 111388,
+      "sha256": "db924537b86df490b2f47dd096f45c76caa97659b6618b6143565a19eb511fb6",
+      "role": "entry / root document"
+    },
+    {
+      "path": "tests/history.json",
+      "bytes": 116884,
+      "sha256": null,
+      "role": "verification (dynamic - not checksummed)"
+    },
+    {
+      "path": "tests/run_tests.py",
+      "bytes": 3659,
+      "sha256": "7d2903ac4eb7d40fe473f1627c4423e8b5512f4554c886a07cbbaa3e516ba8fe",
+      "role": "verification"
+    },
+    {
+      "path": "tests/test_animator.py",
+      "bytes": 5990,
+      "sha256": "3bae778d62c0c804a0552c67d263e2d8e2021ce1bb00640b3b823c73d911f775",
+      "role": "verification"
+    },
+    {
+      "path": "tests/test_browser.py",
+      "bytes": 19054,
+      "sha256": "3868d69d379c493749b1b33522939ffc979f616bb80999c62b794eca6455198a",
+      "role": "verification"
+    },
+    {
+      "path": "tests/test_launcher.py",
+      "bytes": 7509,
+      "sha256": "c194c5bd765ae80e20d0e3d6ca7e42eeac5d196dcdf5d772012fcd1ec5e11dc8",
+      "role": "verification"
+    },
+    {
+      "path": "tests/test_manifest.py",
+      "bytes": 7345,
+      "sha256": "c242e53bdd361a485cb4c6c33dad3daf421f863f4ac30e6efaf1a950330287ac",
+      "role": "verification"
+    },
+    {
+      "path": "tools/build_manifest.py",
+      "bytes": 19648,
+      "sha256": "e7473c175f5b8817fcebf4860a53bf924267094c5bb9c88970436fcf4123a2fb",
+      "role": "build / maintenance tool"
+    },
+    {
+      "path": "tools/check-signature.ps1",
+      "bytes": 4849,
+      "sha256": "bcda792c72c3af34292a3d38f82a91a3c08a8e75739bd5dcb453b4ba26d18654",
+      "role": "build / maintenance tool"
+    },
+    {
+      "path": "tools/embed_dataset.py",
+      "bytes": 8041,
+      "sha256": "add4ca98e65cb9bec030559de50f0daf5b9116505d338e6e18ff5120555f9d12",
+      "role": "build / maintenance tool"
+    },
+    {
+      "path": "tools/gen_assets.py",
+      "bytes": 13882,
+      "sha256": "96db3ae6d955428985c3111e61177c83c48b6b018aa3717b1d6cf7088a122d12",
+      "role": "build / maintenance tool"
+    },
+    {
+      "path": "tools/hash.ps1",
+      "bytes": 3836,
+      "sha256": "d56d958df39f461519f0bdeb9ed759d0a5557221f22989a42976feb467dbae99",
+      "role": "build / maintenance tool"
+    },
+    {
+      "path": "tools/make-cert.ps1",
+      "bytes": 4313,
+      "sha256": "7319b8663a0e7a8e5b32bf31eadeee0b3ffded9b3350ba3d5080e25db6346c52",
+      "role": "build / maintenance tool"
+    },
+    {
+      "path": "tools/sign.ps1",
+      "bytes": 4468,
+      "sha256": "30445d50043a803e4de06806eafbae640bde791b4e6d5bafc4b9d10d169cfd0f",
+      "role": "build / maintenance tool"
+    },
+    {
+      "path": "tools/trust-cert.ps1",
+      "bytes": 1770,
+      "sha256": "f737b1e2c2fd2f9d246360f54bcddc2e53932e40145c52060dd6fd9a336d4e4f",
+      "role": "build / maintenance tool"
+    },
+    {
+      "path": "vendor/mqtt.min.js",
+      "bytes": 348086,
+      "sha256": "c73b6adefa3f04e50f779a02c8b472d206f5387cd6244a55b71052e9e9134a5e",
+      "role": "bundled runtime library (no CDN at runtime)"
+    },
+    {
+      "path": "vendor/peerjs.min.js",
+      "bytes": 86948,
+      "sha256": "7604d8c31bec4f134b0d15c2d80b1d095ea18af005354f439f14291fcd7b4168",
+      "role": "bundled runtime library (no CDN at runtime)"
+    },
+    {
+      "path": "vendor/playcanvas.min.js",
+      "bytes": 1766329,
+      "sha256": "7ad502873aa814fc5b2c74193806e088e92acc087230a11116c1a615804e1145",
+      "role": "bundled runtime library (no CDN at runtime)"
+    },
+    {
+      "path": "vendor/tweetnacl.min.js",
+      "bytes": 32110,
+      "sha256": "3ec535c004aeeb225785d8e93fb33bf99f52e399bd7dfc01969b5629baea5131",
+      "role": "bundled runtime library (no CDN at runtime)"
+    }
+  ],
+  "animation": {
+    "fpsDefault": 30,
+    "interpolation": [
+      "step",
+      "linear",
+      "cosine",
+      "cubic"
+    ],
+    "jointCount": 10,
+    "resources": [
+      {
+        "id": "drone_hover",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/ambient.csv",
+        "clip": "drone_hover",
+        "frames": 12,
+        "fps": 24.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Enemy ambience: hovering drone bob",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "twin_idle",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/ambient.csv",
+        "clip": "twin_idle",
+        "frames": 16,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Boss ambience: evil twin idle sway",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "boss_swing",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/boss_moves.csv",
+        "clip": "boss_swing",
+        "frames": 12,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Boss attack: heavy arm swing windup",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "twin_mock",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/boss_moves.csv",
+        "clip": "twin_mock",
+        "frames": 16,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Boss telegraph: twin taunt gesture",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "enemy_getup",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/enemy_down.csv",
+        "clip": "enemy_getup",
+        "frames": 14,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Enemy recovery: rising from knockdown",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "enemy_knockdown",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/enemy_down.csv",
+        "clip": "enemy_knockdown",
+        "frames": 12,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Enemy reaction: hit knockdown collapse",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "enemy_patrol",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/enemy_locomotion.csv",
+        "clip": "enemy_patrol",
+        "frames": 14,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Enemy locomotion: patrol stride",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "enemy_run",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/enemy_locomotion.csv",
+        "clip": "enemy_run",
+        "frames": 18,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Enemy locomotion: pursuit run cycle",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "enemy_alert",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/enemy_states.csv",
+        "clip": "enemy_alert",
+        "frames": 10,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Enemy state: alerted raise pose",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "enemy_search",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/enemy_states.csv",
+        "clip": "enemy_search",
+        "frames": 12,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Enemy state: searching head sweep",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "double_jump",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_actions_a.csv",
+        "clip": "double_jump",
+        "frames": 14,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero jump: mid-air boost flip",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "jump_fall",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_actions_a.csv",
+        "clip": "jump_fall",
+        "frames": 12,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero jump: fall pose chain",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "jump_rise",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_actions_a.csv",
+        "clip": "jump_rise",
+        "frames": 10,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero jump: rise pose chain",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "wall_jump",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_actions_a.csv",
+        "clip": "wall_jump",
+        "frames": 10,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero movement: wall jump launch",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "dash_burst",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_actions_b.csv",
+        "clip": "dash_burst",
+        "frames": 10,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero movement: dash burst",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "mantle",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_actions_b.csv",
+        "clip": "mantle",
+        "frames": 12,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero movement: ledge mantle climb",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "slide",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_actions_b.csv",
+        "clip": "slide",
+        "frames": 12,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero movement: rooftop slide",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "kick_round",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_combat.csv",
+        "clip": "kick_round",
+        "frames": 10,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero combat: roundhouse kick",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "punch_cross",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_combat.csv",
+        "clip": "punch_cross",
+        "frames": 8,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero combat: cross",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "punch_jab",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_combat.csv",
+        "clip": "punch_jab",
+        "frames": 8,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero combat: jab",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "jog_start",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_locomotion_a.csv",
+        "clip": "jog_start",
+        "frames": 10,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero locomotion: idle-to-run acceleration",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "run_cycle",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_locomotion_a.csv",
+        "clip": "run_cycle",
+        "frames": 24,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero locomotion: primary run cycle",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "sprint_cycle",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_locomotion_a.csv",
+        "clip": "sprint_cycle",
+        "frames": 20,
+        "fps": 30.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero locomotion: high-speed sprint cycle",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "idle_breathe",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_locomotion_b.csv",
+        "clip": "idle_breathe",
+        "frames": 16,
+        "fps": 24.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero idle: breathing loop",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "idle_scan",
+        "kind": "clip",
+        "format": "csv",
+        "file": "animation/frames/hero_locomotion_b.csv",
+        "clip": "idle_scan",
+        "frames": 20,
+        "fps": 24.0,
+        "joints": [
+          "head",
+          "chest",
+          "armL_upper",
+          "armL_lower",
+          "armR_upper",
+          "armR_lower",
+          "legL_upper",
+          "legL_lower",
+          "legR_upper",
+          "legR_lower"
+        ],
+        "purpose": "Hero idle: head scan sweep",
+        "formatReason": "CSV chosen: dense numeric per-joint angle keyframes suited to interpolation analysis"
+      },
+      {
+        "id": "fx_muzzle",
+        "kind": "sheet",
+        "format": "png",
+        "file": "animation/frames/sheet_fx_muzzle.png",
+        "strips": [
+          {
+            "name": "muzzle_flash",
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 48,
+            "frames": 4
+          }
+        ],
+        "purpose": "Muzzle flash baked frames",
+        "formatReason": "PNG chosen: baked pixel sheet for direct blitting at runtime speeds"
+      },
+      {
+        "id": "fx_impact",
+        "kind": "sheet",
+        "format": "png",
+        "file": "animation/frames/sheet_fx_impact.png",
+        "strips": [
+          {
+            "name": "impact_sparks",
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 32,
+            "frames": 4
+          }
+        ],
+        "purpose": "Bullet impact spark frames",
+        "formatReason": "PNG chosen: baked pixel sheet for direct blitting"
+      },
+      {
+        "id": "blood_spray",
+        "kind": "sheet",
+        "format": "png",
+        "file": "animation/frames/sheet_blood.png",
+        "strips": [
+          {
+            "name": "blood_spray",
+            "x": 0,
+            "y": 0,
+            "w": 24,
+            "h": 24,
+            "frames": 4
+          }
+        ],
+        "purpose": "Blood spray reference frames (teen-rated crimson accents)",
+        "formatReason": "PNG chosen: baked pixel sheet for direct blitting"
+      },
+      {
+        "id": "pickups",
+        "kind": "sheet",
+        "format": "png",
+        "file": "animation/frames/sheet_pickups.png",
+        "strips": [
+          {
+            "name": "pickup_icons",
+            "x": 0,
+            "y": 0,
+            "w": 24,
+            "h": 24,
+            "frames": 5
+          }
+        ],
+        "purpose": "Pickup icon frames: ammo, heart, shield, coin, grapple",
+        "formatReason": "PNG chosen: icon atlas for single-pass blitting"
+      },
+      {
+        "id": "hero_run_baked",
+        "kind": "sheet",
+        "format": "png",
+        "file": "animation/frames/sheet_hero_run.png",
+        "strips": [
+          {
+            "name": "hero_run",
+            "x": 0,
+            "y": 0,
+            "w": 40,
+            "h": 56,
+            "frames": 8
+          }
+        ],
+        "purpose": "Baked hero run strip for Animation Lab side-by-side comparison",
+        "formatReason": "PNG chosen: baked sheet compared against the live skeleton"
+      }
+    ]
+  },
+  "textures": [
+    {
+      "id": "title_logo",
+      "file": "assets/textures/title_logo.png",
+      "purpose": "Title screen logo"
+    },
+    {
+      "id": "cover",
+      "file": "assets/textures/cover.png",
+      "purpose": "Cover art / key art"
+    },
+    {
+      "id": "icon",
+      "file": "assets/textures/icon.png",
+      "purpose": "Favicon / app icon"
+    },
+    {
+      "id": "tex_asphalt_02",
+      "file": "assets/textures/tex_asphalt_02.jpg",
+      "purpose": "Rooftop facade wall material overlay",
+      "source": "Poly Haven - Asphalt 02 by Rob Tuytel - CC0 1.0",
+      "url": "https://polyhaven.com/a/asphalt_02"
+    },
+    {
+      "id": "tex_metal_plate",
+      "file": "assets/textures/tex_metal_plate.jpg",
+      "purpose": "Roof and deck material overlay",
+      "source": "Poly Haven - Metal Plate by Rob Tuytel - CC0 1.0",
+      "url": "https://polyhaven.com/a/metal_plate"
+    },
+    {
+      "id": "blood_13",
+      "file": "assets/textures/blood_13.png",
+      "purpose": "13+ floor blood decal: small stylized arc splat",
+      "source": "Blood splats by PWL - OpenGameArt - CC-BY 3.0",
+      "url": "https://opengameart.org/content/blood-splats"
+    },
+    {
+      "id": "blood_16",
+      "file": "assets/textures/blood_16.png",
+      "purpose": "16+ floor blood decal: medium realistic radial splat",
+      "source": "Blood splat by TobiasM - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/blood-splat"
+    },
+    {
+      "id": "blood_18",
+      "file": "assets/textures/blood_18.png",
+      "purpose": "18+ floor blood decal: large heavy massacre splat (adults only)",
+      "source": "Blood Decals (32 in zip file) by knittel - OpenGameArt - CC-BY 3.0",
+      "url": "https://opengameart.org/content/blood-decals-32-in-zip-file"
+    }
+  ],
+  "audio": [
+    {
+      "id": "music_menu",
+      "file": "assets/audio/music/m_menu_synthwave.ogg",
+      "purpose": "2D menu / intermission / hub screens; OGG Vorbis primary, seamless 1.5 s loop blend, -16 LUFS (MP3 fallback: m_menu_synthwave.mp3)",
+      "source": "Synth Wave by Pro Sensory (Alex McCulloch) - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/synth-wave"
+    },
+    {
+      "id": "music_combat",
+      "file": "assets/audio/music/m_combat_open_warfare.ogg",
+      "purpose": "campaign, story sessions and vault trial runs; OGG Vorbis primary, seamless 1.5 s loop blend, -16 LUFS (MP3 fallback: m_combat_open_warfare.mp3)",
+      "source": "Open Warfare by Ruskerdax - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/open-warfare"
+    },
+    {
+      "id": "music_boss",
+      "file": "assets/audio/music/m_boss_urban_battle.ogg",
+      "purpose": "EVIL TWIN boss gate (2D and 3D); OGG Vorbis primary, seamless 1.5 s loop blend, -16 LUFS (MP3 fallback: m_boss_urban_battle.mp3)",
+      "source": "Urban Boss Battle by MintoDog - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/urban-boss-battle"
+    },
+    {
+      "id": "music_story",
+      "file": "assets/audio/music/m_story_space_graveyard.ogg",
+      "purpose": "STORY MODE screen and story overlays; OGG Vorbis primary, seamless 1.5 s loop blend, -16 LUFS (MP3 fallback: m_story_space_graveyard.mp3)",
+      "source": "Space Graveyard - Ambient Track by TinyWorlds - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/space-graveyard-ambient-track"
+    },
+    {
+      "id": "music_lab",
+      "file": "assets/audio/music/m_lab_corrupt_data_stream.ogg",
+      "purpose": "EXPERIMENTAL LAB, ANIMATION LAB and lab runs; OGG Vorbis primary, seamless 1.5 s loop blend, -16 LUFS (MP3 fallback: m_lab_corrupt_data_stream.mp3)",
+      "source": "Corrupt Data Stream by Tsorthan Grove - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/corrupt-data-stream"
+    },
+    {
+      "id": "music_speedrun",
+      "file": "assets/audio/music/m_speedrun_hot_roadway.ogg",
+      "purpose": "SPEEDRUN screen and speedrun runs; OGG Vorbis primary, seamless 1.5 s loop blend, -16 LUFS (MP3 fallback: m_speedrun_hot_roadway.mp3)",
+      "source": "Hot Roadway by MintoDog - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/hot-roadway"
+    },
+    {
+      "id": "music_custom",
+      "file": "assets/audio/music/m_custom_tense_future.ogg",
+      "purpose": "ULTIMATE CUSTOM ROOF editor and custom night runs; OGG Vorbis primary, seamless 1.5 s loop blend, -16 LUFS (MP3 fallback: m_custom_tense_future.mp3)",
+      "source": "Tense Future Loop by gmason - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/tense-future-loop"
+    },
+    {
+      "id": "music_vault",
+      "file": "assets/audio/music/m_vault_gravity_turn.ogg",
+      "purpose": "THE VAULT screens, book and unlock reveal; OGG Vorbis primary, seamless 1.5 s loop blend, -16 LUFS (MP3 fallback: m_vault_gravity_turn.mp3)",
+      "source": "Gravity Turn (calm) by vitalezzz - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/gravity-turn"
+    },
+    {
+      "id": "music_menu3d",
+      "file": "assets/audio/music/m_menu3d_lost_in_the_snow_wave.ogg",
+      "purpose": "3D build menu, death screen and back-to-menu; OGG Vorbis primary, seamless 1.5 s loop blend, -16 LUFS (MP3 fallback: m_menu3d_lost_in_the_snow_wave.mp3)",
+      "source": "Lost in the Snow Wave by hatmix - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/lost-in-the-snow-wave"
+    },
+    {
+      "id": "music_runner3d",
+      "file": "assets/audio/music/m_runner3d_chase.ogg",
+      "purpose": "3D Skyway Runner runs; OGG Vorbis primary, seamless 1.5 s loop blend, -16 LUFS (MP3 fallback: m_runner3d_chase.mp3)",
+      "source": "Chase! by Wolfgang_ (Ted Kerr) - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/chase"
+    },
+    {
+      "id": "music_parkour3d",
+      "file": "assets/audio/music/m_parkour3d_virtual_rush.ogg",
+      "purpose": "3D Skyway Parkour runs; OGG Vorbis primary, seamless 1.5 s loop blend, -16 LUFS (MP3 fallback: m_parkour3d_virtual_rush.mp3)",
+      "source": "Virtual Rush (loop) by vitalezzz - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/virtual-rush"
+    },
+    {
+      "id": "menu_accept_victorium183",
+      "file": "assets/audio/menu_accept_victorium183.wav",
+      "purpose": "Real UI button click sample (unmodified ZIP WAV)",
+      "source": "menuAccept.wav by victorium183 - Freesound 476818 - CC0 1.0",
+      "url": "https://freesound.org/people/victorium183/sounds/476818/"
+    },
+    {
+      "id": "sfx_gunshots",
+      "files": [
+        "assets/audio/sfx/gun_pistol.ogg",
+        "assets/audio/sfx/gun_smg.ogg",
+        "assets/audio/sfx/gun_rifle.ogg",
+        "assets/audio/sfx/gun_shotgun.ogg"
+      ],
+      "purpose": "Weapon and enemy gunshots (2D + 3D)",
+      "source": "Gunshot Sounds by Tabasco (Vincent Sevedge) - OpenGameArt - CC-BY 3.0 (archive notice; page badge lists CC0)",
+      "url": "https://opengameart.org/content/gunshot-sounds"
+    },
+    {
+      "id": "sfx_reload",
+      "file": "assets/audio/sfx/reload.ogg",
+      "purpose": "Weapon reload",
+      "source": "Gun reload sounds by SpringySpringo - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/gun-reload-sounds"
+    },
+    {
+      "id": "sfx_interface",
+      "files": [
+        "assets/audio/sfx/dry_click.ogg",
+        "assets/audio/sfx/glass.ogg",
+        "assets/audio/sfx/pickup.ogg"
+      ],
+      "purpose": "Dry-fire click, glass break, pickup pluck",
+      "source": "Interface Sounds by Kenney - CC0 1.0",
+      "url": "https://kenney.nl/assets/interface-sounds"
+    },
+    {
+      "id": "sfx_rubberduck_100",
+      "files": [
+        "assets/audio/sfx/hit.ogg",
+        "assets/audio/sfx/punch.ogg",
+        "assets/audio/sfx/land.ogg",
+        "assets/audio/sfx/ragdoll.ogg"
+      ],
+      "purpose": "Bullet hit, punch / kick / takedown, landing thud, ragdoll slam",
+      "source": "100 CC0 SFX by rubberduck - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/100-cc0-sfx"
+    },
+    {
+      "id": "sfx_scifi",
+      "files": [
+        "assets/audio/sfx/explosion.ogg",
+        "assets/audio/sfx/boss_roar.ogg",
+        "assets/audio/sfx/dash.ogg",
+        "assets/audio/sfx/overdrive.ogg"
+      ],
+      "purpose": "Explosion, boss spawn roar, dash thruster, overdrive field",
+      "source": "Sci-fi Sounds by Kenney - CC0 1.0",
+      "url": "https://kenney.nl/assets/sci-fi-sounds"
+    },
+    {
+      "id": "sfx_bang",
+      "file": "assets/audio/sfx/thunder.ogg",
+      "purpose": "Lightning thunder",
+      "source": "25 CC0 bang / firework SFX by rubberduck - OpenGameArt - CC0 1.0",
+      "url": "https://opengameart.org/content/25-cc0-bang-firework-sfx"
+    },
+    {
+      "id": "original_bundle",
+      "path": "assets/original-bundle/",
+      "purpose": "Original FAULTLINE Beta 1 starter art (40 SVGs + 6 design notes), browsable in EXTRAS > ORIGINAL FAULTLINE ARCHIVE",
+      "source": "turtleboyagain120 - FAULTLINE Beta 1 - Apache-2.0",
+      "url": "https://github.com/turtleboyagain120/FAULTLINE"
+    }
+  ],
+  "models": [
+    {
+      "id": "robot_expressive",
+      "file": "assets/models/RobotExpressive.glb",
+      "purpose": "Pre-made 3D hero for Skyway Runner and Skyway Parkour: skinned robot + 14 animation clips (Idle, Walking, Running, Jump, WalkJump, Punch, Death, Sitting, Standing, Dance, Wave, Yes, No, ThumbsUp)",
+      "source": "RobotExpressive by Tomas Laulhe (Quaternius), modified by Don McCurdy - three.js examples - CC0 1.0",
+      "url": "https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/RobotExpressive/RobotExpressive.glb"
+    }
+  ],
+  "runtimeArtifacts": {
+    "backups": "zip archives, analysis reports and quarantine (launcher backup/repair)",
+    "saves": "exported save bundles placed here for launcher backup"
+  }
+}

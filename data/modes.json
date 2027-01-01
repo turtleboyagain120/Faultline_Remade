@@ -1,0 +1,148 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-12-31",
+  "modes": [
+    {
+      "id": "gravityWell",
+      "name": "GRAVITY WELL",
+      "accent": "#9b8cff",
+      "tagline": "Gravity at a fraction - long arcs everywhere. The city floats.",
+      "hudLine": "GRAVITY 40%",
+      "settings": [
+        {
+          "key": "gravityPct",
+          "type": "range",
+          "def": 40,
+          "min": 20,
+          "max": 60,
+          "step": 5,
+          "label": "GRAVITY %"
+        }
+      ]
+    },
+    {
+      "id": "bulletTimeDuel",
+      "name": "BULLET TIME DUEL",
+      "accent": "#ffd166",
+      "tagline": "Time crawls when incoming fire is close. Kills refill the meter.",
+      "hudLine": "DUEL",
+      "settings": []
+    },
+    {
+      "id": "rushdownRoyale",
+      "name": "RUSHDOWN ROYALE",
+      "accent": "#ff5d78",
+      "tagline": "Double spawn pressure, -25% enemy HP, x1.5 score, timed run.",
+      "hudLine": "TIMED",
+      "settings": [
+        {
+          "key": "duration",
+          "type": "enum",
+          "def": 120,
+          "options": [
+            90,
+            120,
+            180
+          ],
+          "label": "DURATION (s)"
+        }
+      ]
+    },
+    {
+      "id": "mirrorMatch",
+      "name": "MIRROR MATCH",
+      "accent": "#7ef9ff",
+      "tagline": "Enemies mirror your trigger rhythm with sharp accuracy.",
+      "hudLine": "MIRROR",
+      "settings": []
+    },
+    {
+      "id": "zeroGDrift",
+      "name": "ZERO-G DRIFT",
+      "accent": "#cfe8f5",
+      "tagline": "Airborne gravity nearly off, ice friction - momentum is king.",
+      "hudLine": "DRIFT",
+      "settings": []
+    },
+    {
+      "id": "glassSky",
+      "name": "GLASS SKY",
+      "accent": "#bfefff",
+      "tagline": "Rooftops shatter shortly after you step on them. Keep moving.",
+      "hudLine": "GLASS",
+      "settings": [
+        {
+          "key": "shatterDelay",
+          "type": "range",
+          "def": 0.45,
+          "min": 0.25,
+          "max": 1,
+          "step": 0.05,
+          "label": "SHATTER DELAY (s)"
+        }
+      ]
+    },
+    {
+      "id": "stormRun",
+      "name": "STORM RUN",
+      "accent": "#8fb8d8",
+      "tagline": "Thunderstorm: rain, wind gusts and telegraphed lightning strikes.",
+      "hudLine": "STORM",
+      "settings": [
+        {
+          "key": "strikes",
+          "type": "enum",
+          "def": "normal",
+          "options": [
+            "calm",
+            "normal",
+            "furious"
+          ],
+          "label": "STRIKE RATE"
+        }
+      ]
+    },
+    {
+      "id": "voidDeck",
+      "name": "VOID DECK",
+      "accent": "#9fb4c4",
+      "tagline": "Darkness. Your flashlight (T) cuts a cone; muzzle flashes widen the glow.",
+      "hudLine": "VOID",
+      "settings": [
+        {
+          "key": "lightRadius",
+          "type": "range",
+          "def": 190,
+          "min": 120,
+          "max": 300,
+          "step": 10,
+          "label": "LIGHT RADIUS"
+        }
+      ]
+    },
+    {
+      "id": "blackout",
+      "name": "BLACKOUT",
+      "accent": "#cfe8f5",
+      "tagline": "Total blackout. The city is pitch dark until you switch on your flashlight (T).",
+      "hudLine": "BLACKOUT \u00b7 T = LIGHT",
+      "settings": []
+    },
+    {
+      "id": "twinGauntlet",
+      "name": "TWIN GAUNTLET",
+      "accent": "#ff2d55",
+      "tagline": "Boss gauntlet: three Evil Twins, each locked to a different tactic mirror.",
+      "hudLine": "GAUNTLET",
+      "settings": []
+    },
+    {
+      "id": "overdrive",
+      "name": "OVERDRIVE",
+      "accent": "#ff7a30",
+      "tagline": "Overdrive never expires. Heat rises with your style - and so does the city.",
+      "hudLine": "OVERDRIVE",
+      "settings": []
+    }
+  ]
+}

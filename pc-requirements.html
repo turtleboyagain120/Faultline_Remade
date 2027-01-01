@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Requirements &amp; Performance Warning — FAULTLINE: REMADE v1.0.0</title>
+<meta name="description" content="PC requirements and performance warning for FAULTLINE: REMADE v1.0.0 (2D and 3D builds), including the BROKE PC MODE graphics preset.">
+<link rel="icon" type="image/png" href="assets/textures/icon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  html, body { overflow: auto; height: auto; min-height: 100%; background: #03070a; }
+  body { color: #e8f2f6; }
+  .req-wrap { max-width: 980px; margin: 0 auto; padding: 34px 22px 56px; font-family: "Segoe UI", Arial, sans-serif; }
+  .req-kicker { font-size: 10px; letter-spacing: 0.24em; color: #ffb35c; text-transform: uppercase; margin-bottom: 8px; }
+  .req-title { margin: 0; font-family: "Arial Narrow", "Segoe UI", Impact, sans-serif; font-size: clamp(34px, 6vw, 56px); letter-spacing: 0.04em; line-height: 1; color: #f4fbfd; }
+  .req-sub { margin: 8px 0 22px; color: #8fb6bd; letter-spacing: 0.16em; font-size: 13px; }
+  .warning-box { border: 2px solid #ff8a5a; background: rgba(80, 26, 8, 0.55); padding: 18px 20px; margin: 0 0 22px; }
+  .warning-box h2 { margin: 0 0 8px; color: #ffd2b0; font-size: 19px; letter-spacing: 0.05em; }
+  .warning-box p { margin: 6px 0; font-size: 14px; line-height: 1.62; color: #ffe6d6; }
+  .req-card { background: rgba(8, 16, 21, 0.86); border: 1px solid rgba(150, 185, 200, 0.2); padding: 16px 20px; margin: 0 0 14px; }
+  .req-card h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.16em; color: #7fe6ea; text-transform: uppercase; }
+  .req-card p, .req-card li { font-size: 13px; line-height: 1.65; color: #b8cbd5; }
+  .req-card ul { margin: 6px 0 0 20px; padding: 0; }
+  .req-card code { color: #ffd9a8; }
+  .req-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .spec-row { display: grid; grid-template-columns: 126px 1fr; gap: 10px; font-size: 13px; padding: 5px 0; border-bottom: 1px dashed rgba(150, 185, 200, 0.14); }
+  .spec-row b { color: #dfeef4; font-weight: 600; }
+  .spec-row span { color: #a9bcc7; }
+  .back-row { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .back-row .menu-btn { width: auto; min-width: 190px; text-align: center; }
+  .req-foot { margin-top: 18px; font-size: 11px; line-height: 1.6; color: #718692; }
+  @media (max-width: 700px) { .req-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="req-wrap">
+  <div class="req-kicker">FAULTLINE: REMADE · PLAYER INFORMATION</div>
+  <h1 class="req-title">PC Requirements &amp; Performance Warning</h1>
+  <p class="req-sub">READ THIS BEFORE YOU RUN THE 3D BUILD OR PLAY ON AN OLDER PC</p>
+
+  <section class="warning-box" role="alert">
+    <h2>⚠ Warning for low-end and older PCs</h2>
+    <p><b>FAULTLINE: REMADE</b> has two builds. The 2D build (RUN THE CITY, SPEEDRUN, EXPERIMENTS, ANIMATION LAB) is a light Canvas 2D game. The 3D build (SKYWAY RUNNER and SKYWAY PARKOUR) is much heavier: it draws the city and every character in real time with WebGL. On a weak or old computer the 3D build can have <b>low FPS, stuttering, slow shader startup, high memory use, or a lost graphics context</b>.</p>
+    <p>If your computer has no graphics acceleration, an old integrated GPU, or little free memory, start with <b>BROKE PC MODE</b> in Settings. If the 3D build still does not run well, the 2D build uses a fraction of the graphics work.</p>
+  </section>
+
+  <section class="req-card">
+    <h3>What each build does every frame</h3>
+    <p><b>2D build:</b> Canvas 2D draws a parallax skyline, streamed rooftops, props, stick-figure enemies and ragdolls, particles, and optional post effects (color grade, additive lights, grain, rain). Costs grow with particle density, dynamic lights, post-processing and the resolution scale. The optional automatic performance assistance lowers effects and resolution when frames stay slow.</p>
+    <p><b>3D build:</b> raw WebGL (WebGL 2 with WebGL 1 fallback) uses one lit shader with hemisphere ambient, a key light, rim light, wet-sheen highlights and distance fog. Every frame the CPU builds a vertex buffer for towers, roof segments, facade windows, props, stick-figure rigs, ragdolls and projectiles, then uploads it once. There are no texture maps and no shadow maps. The build also draws sky gradients, stars, the moon and occasional storm flashes. Higher presets raise drawing distance, geometry detail and vertex limits; BROKE PC MODE lowers them and turns off optional effects.</p>
+    <p><b>Audio:</b> WebAudio synthesizes effects, ambience and the fallback sequencer. The real CC0 theme (Ogg Vorbis) and button click (WAV) play as files. Audio starts after your first click, as browsers require.</p>
+  </section>
+
+  <div class="req-grid">
+    <section class="req-card">
+      <h3>Practical guidance (not a guaranteed minimum)</h3>
+      <div class="spec-row"><b>OS</b><span>Tested on Linux only. Any desktop OS that runs a current browser should work.</span></div>
+      <div class="spec-row"><b>Browser</b><span>Current Chrome, Edge, Firefox or Safari. Tested in headless Chromium. The 3D build needs WebGL enabled with hardware acceleration ON.</span></div>
+      <div class="spec-row"><b>2D build</b><span>Canvas 2D: much lighter than 3D. On the tested CPU-emulated environment it held 60 FPS in BROKE PC MODE and about 30 FPS at HIGH. No minimum CPU is claimed.</span></div>
+      <div class="spec-row"><b>3D build</b><span>A GPU with current drivers is strongly recommended. On the tested software WebGL environment it stayed well below 60 FPS. No exact GPU or CPU model is claimed; if it is slow, use the 2D build or BROKE PC MODE.</span></div>
+      <div class="spec-row"><b>Memory</b><span>The game's JavaScript heap measured about 10–25 MB in testing. Browser and GPU overhead are extra; low free memory raises the risk of a lost WebGL context.</span></div>
+      <div class="spec-row"><b>Display</b><span>1280×720 was tested. Internal resolution scales with the preset, so smaller displays also work.</span></div>
+      <div class="spec-row"><b>Input</b><span>Keyboard and mouse (WASD, mouse, Space/Shift, Escape). Gamepads are supported in the 2D build.</span></div>
+      <div class="spec-row"><b>Audio</b><span>Speakers or headphones. Audio starts after the first click, as browsers require.</span></div>
+    </section>
+
+    <section class="req-card">
+      <h3>Possible performance problems</h3>
+      <ul>
+        <li><b>Low FPS in 3D</b> — real-time lighting, tens of thousands of vertices per frame and full-screen shading are heavy for weak GPUs.</li>
+        <li><b>Stutter or frame spikes</b> — shader compilation, garbage collection, other GPU tabs or browser throttling can cause short stalls.</li>
+        <li><b>Slow first start</b> — the browser must compile the WebGL shaders and build the city the first time.</li>
+        <li><b>Overheating and battery drain</b> — sustained GPU work warms laptops; the 2D build is much lighter.</li>
+        <li><b>Lost graphics context or black screen</b> — outdated drivers, disabled hardware acceleration or memory pressure can stop WebGL. The 3D build tries to restore a lost context and switch to BROKE PC MODE automatically.</li>
+        <li><b>Memory growth over very long sessions</b> — the game reuses buffers and pools, but browser memory is managed by the browser; reloading after a long session is safe because settings and records are stored locally.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="req-card">
+    <h3>What the graphics presets and BROKE PC MODE change</h3>
+    <p>Settings → GRAPHICS has five real presets. Each one changes resolution scale, particle density, dynamic lights, color grading/bloom and grain, and in 3D it changes draw distance, detail and vertex limits:</p>
+    <ul>
+      <li><b>LOW</b> — 75% resolution, 50% particles, no dynamic lighting, no color grading/bloom, no grain, shorter 3D draw distance.</li>
+      <li><b>MEDIUM</b> — 90% resolution, 80% particles, one dynamic light, bloom on, no grain.</li>
+      <li><b>HIGH</b> (default) — 100% resolution, 100% particles, two dynamic lights, bloom and grain.</li>
+      <li><b>ULTRA</b> — 115% resolution, 130% particles, three dynamic lights, bloom and grain, longer 3D draw distance and more window detail.</li>
+      <li><b>BROKE PC MODE</b> — 50% resolution, 25% particles, no dynamic lights, no color grading/bloom, no grain, no 3D facades beyond the near LOD, no distant prop detail, no enemy ragdolls, simplified arena rings and simple humanoid silhouettes for distant characters instead of full stick-figure rigs, smaller vertex limits, no sky stars beyond a few and no 3D storm flashes. Gameplay, collision, AI decisions, controls, audio and saves stay fully active.</li>
+    </ul>
+    <p><b>Automatic performance assistance</b> (on by default, can be turned off in Settings) watches the frame rate. When frames stay slow it first lowers effect detail, then lowers internal resolution, then steps the preset down (for example HIGH to MEDIUM to LOW to BROKE PC MODE). It does not change enemy difficulty, does not reset the run and never lowers collision or AI logic. Manual preset or resolution changes reset the automatic adjustments.</p>
+    <p><b>Emergency fallback:</b> if rendering throws an error, the game tries BROKE PC MODE once and keeps the session; if a WebGL context is lost, it asks the browser to restore it and switches to BROKE PC MODE. If the error repeats, the normal error dialog appears with Diagnostics.</p>
+  </section>
+
+  <section class="req-card">
+    <h3>What was actually tested for this release</h3>
+    <p>This release was tested in headless Chromium in a Linux cloud environment. The 2D build runs in normal Canvas 2D. The 3D build ran on <b>software WebGL (SwiftShader)</b>, not on a physical graphics card. On that software renderer the 3D build runs well below 60 FPS, as expected for CPU-emulated graphics: in the 3D combat gameplay HIGH measured about 6–11 FPS and BROKE PC MODE about 14–41 FPS depending on enemy count. On the same CPU the 2D build held 60 FPS in BROKE PC MODE and about 30 FPS at HIGH. The automatic performance assistant, BROKE PC MODE, emergency render fallback and WebGL context-loss recovery were all exercised on that slow renderer.</p>
+    <p>We did <b>not</b> benchmark this build on every low-end laptop or GPU, so no exact minimum CPU or GPU model is claimed here. The presets exist so you can lower the work to fit your own machine. If you change settings and the frame rate does not improve on the 3D build, use the 2D build or close other GPU-heavy tabs.</p>
+  </section>
+
+  <section class="req-card">
+    <h3>Stability and privacy notes</h3>
+    <p>FAULTLINE: REMADE has no intentional crash modes and no destructive utilities. The six joke entries in EXTRAS only show a short skit and change nothing. Settings, records and checkpoints stay in this browser's localStorage. The game is single-player and offline, with no telemetry. For full diagnostics open DIAGNOSTICS in the menu or press F5 for the developer overlay; F3 shows the live performance overlay with FPS, frame time, P95, heap, adaptive scale and resolution.</p>
+  </section>
+
+  <div class="back-row">
+    <a class="menu-btn primary" id="btnBackToMenu" href="index.html">← BACK TO MENU</a>
+    <a class="menu-btn" id="btnOpen3d" href="index3d.html">OPEN 3D BUILD</a>
+  </div>
+  <p class="req-foot">This page is a standalone HTML document. It does not start a run and it does not replace the menu. FAULTLINE: REMADE includes the original FAULTLINE Beta 1 starter art bundle by turtleboyagain120 (Apache-2.0) and real CC0 music and SFX from OpenGameArt.org, Kenney.nl and Freesound (victorium183), gunshot samples CC-BY 3.0 (Tabasco / Vincent Sevedge), plus Poly Haven CC0 textures. Full credits are in the in-game CREDITS screen and credits.txt.</p>
+</main>
+</body>
+</html>

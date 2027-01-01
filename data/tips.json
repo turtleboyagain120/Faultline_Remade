@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-12-31",
+  "tips": [
+    "Every level starts with 3 random guns at random ammo: you can get a strong gun with low ammo or a weak gun with plenty. Roll the mouse wheel up for the next gun, down for the gun before it.",
+    "In the air, push against your momentum to AIR TURN - it flips your arc and refills the style meter.",
+    "Clip a rooftop edge while falling and the runner mantles up automatically. Keep pushing toward the roof.",
+    "Enemies lead their shots and sidestep incoming fire. Turn TACTIC AI off in Settings for straight shooters.",
+    "Armor shards block one full hit each - kill enemies and watch for cyan shards, up to three.",
+    "Out of ammo for the equipped gun? Firing empty throws an emergency melee that staggers and finishes.",
+    "Headshots pay two rounds back into the magazine; cores and heads stagger and add score.",
+    "G grabs a ragdoll as a shield - it eats seven shots. C is the push finisher at low HP.",
+    "The Evil Twin copies whichever tactic you used most. Vary your play to confuse it.",
+    "Frame limit runs from 30 to 144 FPS in Settings, and checkpoints autosave the run for RESTORE RUN."
+  ]
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAULTLINE ONLINE 1V1 — v1.0.0</title>
+<link rel="icon" type="image/png" href="assets/textures/icon.png">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body.online-page {
+    overflow-y: auto;
+    height: auto;
+    min-height: 100vh;
+    user-select: text;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(77, 247, 255, 0.09), transparent 55%),
+      linear-gradient(180deg, #050b11 0%, #061116 55%, #04090e 100%);
+  }
+  .online-shell { max-width: 1060px; margin: 0 auto; padding: 18px 16px 34px; }
+  .online-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 12px; }
+  .online-head h1 { font-family: var(--mono); letter-spacing: 0.16em; font-size: clamp(20px, 3vw, 30px); color: var(--text-bright); text-shadow: 0 0 12px rgba(77, 247, 255, 0.45); }
+  .online-head span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--text-dim); }
+  .online-head a { color: var(--cyan); text-decoration: none; font-family: var(--mono); font-size: 12px; }
+  .online-head .mode-badge { color: var(--gold); border: 1px solid rgba(255, 209, 102, 0.5); border-radius: 999px; padding: 3px 9px; letter-spacing: 0.10em; }
+  .online-head .maker-mark { color: var(--cyan); letter-spacing: 0.2em; }
+  #modeNow { font-size: 9.5px; color: var(--gold); margin-top: 3px; letter-spacing: 0.05em; }
+  .fighter .wline { font-size: 9.5px; color: #b9c9d6; line-height: 1.45; margin-top: 2px; overflow-wrap: anywhere; }
+  .fighter.p1 .wline { color: #8fd2ff; }
+  .fighter.p2 .wline { color: #ff9aa5; }
+  .online-card {
+    width: min(680px, 100%); margin: 0 auto;
+    background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 8px;
+    padding: 18px 20px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  }
+  .online-card h2 { font-family: var(--mono); letter-spacing: 0.12em; font-size: 18px; color: var(--text-bright); margin-bottom: 8px; }
+  .online-card p { font-size: 13px; line-height: 1.5; margin-bottom: 12px; }
+  .online-card label { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--text-dim); margin: 10px 0 5px; }
+  .online-card input[type="text"], .online-card input:not([type]) {
+    width: 100%; background: #04090f; border: 1px solid var(--panel-edge); color: var(--text-bright);
+    font-family: var(--mono); font-size: 12px; padding: 10px 11px; border-radius: 4px; outline: none;
+  }
+  .online-card input:focus { border-color: var(--cyan-dim); }
+  .online-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; font-family: var(--mono); font-size: 12px; }
+  .online-row b { font-size: 18px; letter-spacing: 0.16em; color: var(--cyan); }
+  .online-row #roleLabel { margin-left: auto; color: var(--gold); }
+  .online-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .online-actions .menu-btn, .online-card .menu-btn, .online-overlay .menu-btn { width: auto; min-width: 170px; text-align: center; text-decoration: none; }
+  .online-join { display: flex; gap: 8px; align-items: stretch; margin-top: 12px; }
+  .online-join input { flex: 1; min-width: 0; }
+  .online-join .menu-btn { min-width: 120px; margin: 0; }
+  .online-msg { font-family: var(--mono); font-size: 11px; color: var(--text-dim); min-height: 18px; margin-top: 10px; overflow-wrap: anywhere; }
+  .online-msg.err { color: var(--red); }
+  .online-msg.ok { color: #7dffb0; }
+  .online-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 8px; }
+  .pill {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; padding: 5px 8px;
+    border: 1px solid var(--panel-edge); border-radius: 999px; color: var(--text-dim);
+  }
+  .pill.active { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 10px rgba(77, 247, 255, 0.25); }
+  .pill.failed { border-color: rgba(255, 45, 85, 0.6); color: #ff7e95; }
+  .online-status { font-family: var(--mono); font-size: 12px; color: var(--text-bright); line-height: 1.45; margin-top: 8px; }
+  .online-note { font-size: 11.5px; line-height: 1.5; color: var(--text-dim); margin-top: 12px; border-top: 1px solid var(--panel-edge); padding-top: 10px; }
+  #gameWrap { width: 100%; max-width: 1000px; margin: 0 auto; }
+  .online-hud { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; margin-bottom: 8px; }
+  .fighter { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; }
+  .fighter.p2 { text-align: right; }
+  .fighter .pname { color: var(--text-dim); }
+  .fighter.p1 .pname { color: #58b8ff; }
+  .fighter.p2 .pname { color: #ff5c6b; }
+  .hpbar { height: 12px; border: 1px solid var(--panel-edge); background: #04080d; margin: 4px 0; overflow: hidden; }
+  .hpbar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--cyan), #b8fff3); transition: width 0.08s linear; }
+  .fighter.p2 .hpbar i { background: linear-gradient(90deg, #ff7e95, var(--red)); float: right; }
+  .fighter .kills { font-size: 13px; color: var(--text-bright); }
+  .online-mid { text-align: center; font-family: var(--mono); }
+  #timerText { font-size: 20px; color: var(--text-bright); letter-spacing: 0.08em; }
+  #transportNow { font-size: 10px; color: var(--cyan); margin-top: 2px; }
+  #hashState { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+  #hashState.bad { color: var(--red); }
+  #duelCanvas {
+    display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 150px);
+    background: #050b11; border: 1px solid var(--panel-edge); border-radius: 6px; cursor: crosshair;
+  }
+  .online-netstate { font-family: var(--mono); font-size: 11px; color: var(--text-dim); text-align: center; margin-top: 7px; min-height: 16px; }
+  .online-overlay {
+    position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(2, 6, 10, 0.82); backdrop-filter: blur(4px);
+  }
+  .online-overlay .online-card { width: min(560px, 100%); }
+  .online-overlay h2 { font-size: 24px; color: var(--text-bright); }
+  .online-overlay h2.win { color: #7dffb0; }
+  .online-overlay h2.lose { color: #ff7e95; }
+  .online-overlay h2.void { color: var(--gold); }
+  .online-overlay .online-actions { justify-content: center; }
+  @media (max-width: 640px) {
+    .online-shell { padding: 10px 8px 24px; }
+    .online-card { padding: 14px; }
+    .online-join { flex-direction: column; }
+    .online-hud { grid-template-columns: 1fr 1fr; }
+    .online-mid { grid-column: 1 / -1; grid-row: 2; }
+    .fighter.p2 { text-align: right; }
+    #duelCanvas { max-height: none; }
+  }
+</style>
+</head>
+<body class="online-page">
+<div class="online-shell">
+  <header class="online-head">
+    <h1>FAULTLINE · ONLINE 1V1</h1>
+    <span class="maker-mark">TURTLEBOYAGAIN120</span>
+    <span class="mode-badge" id="modeBadge">MODE B · PEER MATCH (NO LOGIN)</span>
+    <a href="index.html">← MAIN MENU</a>
+  </header>
+
+  <section id="lobbyPanel" class="online-card">
+    <h2>ONLINE 1V1 DUEL · BLUE VS RED</h2>
+    <p><b>Blue P1 (hero)</b> fights <b>Red P2 (enemy)</b>. Each player is dealt <b>3 random weapons from the 15-weapon pool</b> and has <b>unlimited ammo</b> (no magazine, no reload). Create a room and send the invite link to the other player. The room password lives only after <code>#</code> in the link, so it never goes to PeerJS or the MQTT relays. Transports race in order: direct WebRTC through PeerJS Cloud, the encrypted EMQX public relay, then HiveMQ (test-only).</p>
+    <p class="online-note" style="margin-top:0"><b>MODE:</b> this build runs <b>Mode B · no-login peer lockstep</b>. Mode A (neutral referee server) is an interface only and is not reachable, so the mode choice rule falls back to Mode B before the match. The mode never changes mid-match.</p>
+    <button type="button" class="menu-btn primary" id="btnCreate">CREATE ROOM</button>
+    <label for="joinInput">JOIN WITH INVITE LINK OR ROOM LINK</label>
+    <div class="online-join">
+      <input id="joinInput" type="text" autocomplete="off" spellcheck="false" placeholder="online.html#r=ROOM&k=KEY">
+      <button type="button" class="menu-btn" id="btnJoin">JOIN ROOM</button>
+    </div>
+    <div id="lobbyMsg" class="online-msg"></div>
+    <div class="online-note">No sign-up, no account, no card, no install. Both browsers run the same fixed-step rules at 60 Hz. Each browser makes a short-lived signing key pair; public keys are swapped in the encrypted handshake and every message must carry a valid signature. Inputs are sent as commit, then reveal once both commits arrive; a reveal that does not match its commit voids the match. State hashes are cross-checked twice a second; any mismatch voids the match - no winner. Each new room uses fresh random keys and a fresh match seed. Modes B and C stop casual tampering, input peeking, relay forgery and replay, but not two players who both use a modified client and agree on a false result.</div>
+  </section>
+
+  <section id="roomPanel" class="online-card hidden" aria-live="polite">
+    <div class="online-row"><span>ROOM</span><b id="roomCode">------</b><span id="roleLabel"></span></div>
+    <label for="inviteLink">INVITE LINK (contains the one-time room key after #)</label>
+    <input id="inviteLink" type="text" readonly>
+    <div class="online-actions">
+      <button type="button" class="menu-btn primary" id="btnCopyLink">COPY INVITE LINK</button>
+      <a class="menu-btn" href="index.html">MAIN MENU</a>
+    </div>
+    <div class="online-pills">
+      <span class="pill" id="pillWebrtc">1 · PEERJS WEBRTC</span>
+      <span class="pill" id="pillEmqx">2 · EMQX RELAY</span>
+      <span class="pill" id="pillHivemq">3 · HIVEMQ (TEST-ONLY)</span>
+    </div>
+    <div id="statusText" class="online-status">Preparing room...</div>
+    <div class="online-note"><b>CONTROLS:</b> A / D move · W or Space jump (twice = double jump) · Shift dash · <b>1 / 2 / 3</b> pick a weapon · <b>Q / E</b> or mouse wheel cycles weapons · mouse aim · click / hold fire. No reload and no ammo limit. Each player needs 5 kills to win, or the higher score at 2:00. The centre cover block and decks block shots.</div>
+  </section>
+
+  <section id="gameWrap" class="hidden">
+    <div class="online-hud">
+      <div class="fighter p1">
+        <div class="pname">P1 · BLUE · YOU</div>
+        <div class="hpbar"><i id="hp1"></i></div>
+        <div><span id="kills1">0</span> KILLS</div>
+        <div class="wline" id="wpn1"></div>
+      </div>
+      <div class="online-mid">
+        <div id="timerText">2:00</div>
+        <div id="modeNow">◈ MODE B · PEER LOCKSTEP (NO LOGIN)</div>
+        <div id="transportNow">connecting</div>
+        <div id="hashState">HASH WAIT</div>
+      </div>
+      <div class="fighter p2">
+        <div class="pname" id="p2Name">P2 · RED · RIVAL</div>
+        <div class="hpbar"><i id="hp2"></i></div>
+        <div><span id="kills2">0</span> KILLS</div>
+        <div class="wline" id="wpn2"></div>
+      </div>
+    </div>
+    <canvas id="duelCanvas" width="960" height="540"></canvas>
+    <div id="netState" class="online-netstate"></div>
+  </section>
+
+  <div id="resultOverlay" class="online-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="online-card">
+      <h2 id="resultTitle">MATCH OVER</h2>
+      <p id="resultText"></p>
+      <div class="online-actions">
+        <button type="button" class="menu-btn primary" id="btnAgain">NEW ROOM</button>
+        <a class="menu-btn" href="index.html">BACK TO MENU</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/peerjs.min.js"></script>
+<script src="vendor/mqtt.min.js"></script>
+<script src="vendor/tweetnacl.min.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/online.js"></script>
+</body>
+</html>

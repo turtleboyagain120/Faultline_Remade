@@ -1,0 +1,249 @@
+FAULTLINE: REMADE 1.0.0 (FINAL MASTER EDITION + AMPLIFIED FINAL PASS + TOUCH / MELEE / PAUSE FX)
+CREDITS AND ASSET ATTRIBUTION
+==========================================================================
+Release date: 2026-12-31
+PROJECT IDENTITY / SELF-SIGNED PUBLISHER NAME: TURTLEBOYAGAIN120
+(Not an official certificate and not verified by Microsoft. SmartScreen reputation is not guaranteed.)
+ONLINE 1V1 (rules online-3): 3 seeded random weapons per player, unlimited ammo, blue hero vs red enemy,
+signed inputs with commit-reveal. Mode B peer lockstep (no login) is the main mode; Mode A
+neutral referee is an interface only in this build. Mode B/C stop casual tampering, input peeking,
+relay forgery, replay and honest desyncs, but cannot stop two colluding modified clients.
+
+Touch controls + keyframed melee + pause music effect pass (2026-12-31, same
+release, 163 files, NO new third-party asset): new project-original code under
+Apache-2.0. (1) 2D touch controls: on-screen pad, auto-aim and mouse/keyboard
+handoff (index.html, styles.css, js/engine.js, js/game.js). (2) Keyframed 2D
+melee clips on the shared rig: jab, cross, hook, uppercut, emergency melee,
+push and takedown with swing trails (js/game.js). (3) Pause music effect
+(js/audio.js, 2D + 3D): while a pause menu is open the music is ducked to
+28 %, slowed to playback rate 0.84 and sent through a long music-only reverb
+tail (3.4 s impulse); resume restores normal playback.
+
+Section music + sample SFX + 2D hitbox pass (same release): the old single
+background theme (Video Game Music Seamless by x1shi) was removed. The
+release now ships 11 CC0 section tracks (2D menu, story, lab, speedrun,
+custom roof, vault, combat, boss, 3D menu, 3D runner, 3D parkour), 17 SFX
+samples and a rewritten shared audio engine (js/audio.js) where only one
+music track ever plays. Gunshots are CC-BY 3.0 (Tabasco / Vincent Sevedge).
+Full per-file credits, source links and changes: assets/audio/README.txt
+and the REAL AUDIO section below.
+
+Amplified Final Pass note: no new third-party asset, library, font, sample
+or download was added. The confirmation gate, rebuilt animated intro,
+3-slot FPS inventory, 3D blood particles, IK reach clamp, per-enemy gait
+variation, WebAudio limiter/reverb upgrade, WebGL buffer reuse and HUD
+optimisations are project-original code under the same Apache-2.0 license.
+
+THE ORIGINAL GAME
+-----------------
+FAULTLINE (Beta 1) by turtleboyagain120.
+  - Source: https://github.com/turtleboyagain120/FAULTLINE (Apache-2.0)
+  - Game page: https://gamejolt.com/games/FAULTLINE/1073513
+  - Role in this project: the identity donor. The cyan runner, the red
+    soldier/enemy threat palette, the orange elite, the rooftop
+    water-tower/antenna skyline, the parkour movement set (double jump,
+    wall jump, slide, dash) and the Evil Twin all come from the original
+    game's design and starter art bundle.
+  - Combined from the supplied FAULTLINE-main.zip (Release Edition):
+      * assets/original-bundle/ - the complete original starter art
+        bundle: 40 SVG starter assets + 6 design-note README files
+        (README, Asset Map, Editing Tips, Style Guide, Fork Notes,
+        Remix Ideas), preserved unmodified and browsable in-game under
+        EXTRAS > ORIGINAL FAULTLINE ARCHIVE. Apache-2.0.
+      * assets/audio/menu_accept_victorium183.wav - original menu click
+        sample, copied unmodified from the ZIP (see below).
+        (The ZIP's background track Video Game Music Seamless by x1shi was
+        replaced in this release by the 11 section tracks listed below.)
+  - The Apache-2.0 LICENSE file of this distribution carries the
+    required copyright notice.
+
+MUSIC - 11 SECTION TRACKS (CC0 1.0 PUBLIC DOMAIN - OPENGAMEART.ORG)
+--------------------------------------------------------------------
+Each track is shipped as OGG Vorbis (primary) + MP3 (fallback) in
+assets/audio/music/, converted to a seamless loop (1.5 s equal-power
+wrap crossfade) and set to -16 LUFS (true peak <= -1.5 dBTP).
+Source pages checked on 2026-12-30; all list CC0 1.0 Universal.
+
+  Section     File base                       Title / author
+  menu        m_menu_synthwave                 Synth Wave - Pro Sensory (Alex McCulloch)
+              https://opengameart.org/content/synth-wave
+  combat      m_combat_open_warfare            Open Warfare - Ruskerdax
+              https://opengameart.org/content/open-warfare
+  boss        m_boss_urban_battle              Urban Boss Battle - MintoDog
+              https://opengameart.org/content/urban-boss-battle
+  story       m_story_space_graveyard          Space Graveyard - Ambient Track - TinyWorlds
+              https://opengameart.org/content/space-graveyard-ambient-track
+  lab         m_lab_corrupt_data_stream        Corrupt Data Stream - Tsorthan Grove
+              https://opengameart.org/content/corrupt-data-stream
+  speedrun    m_speedrun_hot_roadway           Hot Roadway - MintoDog
+              https://opengameart.org/content/hot-roadway
+  custom      m_custom_tense_future            Tense Future Loop - gmason
+              https://opengameart.org/content/tense-future-loop
+  vault       m_vault_gravity_turn             Gravity Turn (calm) - vitalezzz
+              https://opengameart.org/content/gravity-turn
+  menu3d      m_menu3d_lost_in_the_snow_wave   Lost in the Snow Wave - hatmix
+              https://opengameart.org/content/lost-in-the-snow-wave
+  runner3d    m_runner3d_chase                 Chase! - Wolfgang_ (Ted Kerr)
+              https://opengameart.org/content/chase
+  parkour3d   m_parkour3d_virtual_rush         Virtual Rush (loop) - vitalezzz
+              https://opengameart.org/content/virtual-rush
+
+SOUND EFFECTS - 17 SAMPLES (assets/audio/sfx/)
+----------------------------------------------
+  Gunshots - CC-BY 3.0 (ATTRIBUTION REQUIRED)
+    Pack:    Gunshot Sounds
+    Author:  Tabasco (Vincent Sevedge) - Copyright (c) 2009 Vincent Sevedge
+    Source:  https://opengameart.org/content/gunshot-sounds
+    License: CC-BY 3.0, https://creativecommons.org/licenses/by/3.0/
+             (notice inside the source archive; the web page badge shows
+             CC0 - this project keeps the full attribution either way)
+    Files:   gun_pistol.ogg, gun_smg.ogg (cz.wav), gun_rifle.ogg (sks.wav),
+             gun_shotgun.ogg (shotty.wav)
+    Change:  trimmed to the shot, short fade-out, peak-normalised, OGG q6.
+
+  CC0 1.0 (public domain)
+    Gun reload sounds - SpringySpringo - https://opengameart.org/content/gun-reload-sounds
+      reload.ogg
+    Interface Sounds - Kenney - https://kenney.nl/assets/interface-sounds
+      dry_click.ogg (click_001), glass.ogg (glass_001), pickup.ogg (pluck_001)
+    100 CC0 SFX - rubberduck - https://opengameart.org/content/100-cc0-sfx
+      hit.ogg (hit_02), punch.ogg (hit_01), land.ogg (slam_05), ragdoll.ogg (slam_02)
+    Sci-fi Sounds - Kenney - https://kenney.nl/assets/sci-fi-sounds
+      explosion.ogg (explosionCrunch_002), boss_roar.ogg (lowFrequency_explosion_001),
+      dash.ogg (thrusterFire_000), overdrive.ogg (forceField_000)
+    25 CC0 bang / firework SFX - rubberduck - https://opengameart.org/content/25-cc0-bang-firework-sfx
+      thunder.ogg (fw_04)
+    Change:  trimmed, short fades, light pitch/filter shaping, peak-normalised
+             between -4 and -0.8 dBFS, OGG q6. Per-file mapping: README.txt.
+
+UI SAMPLE (FREESOUND, CC0 1.0 PUBLIC DOMAIN)
+--------------------------------------------
+    menuAccept.wav - victorium183 - https://freesound.org/people/victorium183/sounds/476818/
+    License: CC0 1.0 Universal
+    File:    assets/audio/menu_accept_victorium183.wav (unmodified)
+    Used in: js/audio.js accept() real UI button click sample.
+
+PRE-MADE 3D CHARACTER (CC0 1.0 PUBLIC DOMAIN - THREE.JS EXAMPLES)
+-----------------------------------------------------------------
+The 3D hero of Skyway Runner and Skyway Parkour is a pre-made
+character with its own pre-made animation clips; no body part and no
+pose is built by the game.
+
+  RobotExpressive
+     Creator: Tomas Laulhe (Quaternius); modifications by Don McCurdy
+     Source:  https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive
+     File used: https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/models/gltf/RobotExpressive/RobotExpressive.glb
+     License: CC0 1.0 Universal (public domain dedication)
+              https://creativecommons.org/publicdomain/zero/1.0/
+     File:    assets/models/RobotExpressive.glb (unmodified, 464 KB)
+     Content: skinned robot (3,237 triangles, 3 materials) with 14
+              animation clips: Idle, Walking, Running, Jump, WalkJump,
+              Punch, Death, Sitting, Standing, Dance, Wave, Yes, No,
+              ThumbsUp.
+     Used in: js/hero3d.js (GLB player: clip playback, CPU skinning,
+              lit shader), loaded by index3d.html only. The 2D build
+              (index.html) does not load it.
+
+PROJECT-ORIGINAL ASSETS (created for FAULTLINE: REMADE)
+------------------------------------------------------
+All of the following were produced by the FAULTLINE: REMADE project
+itself and are distributed under the same Apache-2.0 license as the code:
+
+  - The complete engine and game code (js/, launcher.py, tools/, tests/),
+    including procedural WebAudio combat/UI SFX, ambience, the fallback
+    music sequencer, the section music director and the pause music effect
+    (duck to 28 %, playback rate 0.84, long pause reverb) in js/audio.js.
+  - 2D touch controls: on-screen pad, auto-aim, hybrid touch/mouse input
+    (index.html, styles.css, js/engine.js, js/game.js).
+  - Keyframed 2D melee clips on the shared 10-joint rig: jab, cross, hook,
+    uppercut, emergency melee, push, takedown with swing trails (js/game.js).
+  - Animation dataset: 25 skeletal clips in 10 CSV files (shared
+    10-joint rig; see docs/ANIMATION.md).
+  - Baked neon sheets: sheet_hero_run.png, sheet_fx_muzzle.png,
+    sheet_fx_impact.png, sheet_blood.png.
+  - sheet_pickups.png, assets/textures/title_logo.png,
+    assets/textures/cover.png, assets/textures/icon.png - generated
+    deterministically by tools/gen_assets.py.
+  - Type: system font stack (no font files are distributed).
+
+THIRD-PARTY TEXTURES
+--------------------
+Blood realism decal textures for 13+, 16+ and 18+ are shipped and drawn
+as 2D floor splats in js/combat.js. The files are redistributed unmodified
+and renamed for the tiers; see also assets/textures/README.txt.
+
+  A. Blood splats (blood_13.png, from bloodsplats_0001.png)
+     Creator: PWL
+     Source:  https://opengameart.org/content/blood-splats
+     License: CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+     Used in: 13+ floor blood decals (small stylized arc splat).
+
+  B. Blood splat (blood_16.png)
+     Creator: TobiasM
+     Source:  https://opengameart.org/content/blood-splat
+     License: CC0 1.0 Universal (public domain dedication)
+     Used in: 16+ floor blood decals (medium realistic radial splat).
+
+  C. Blood Decals (32 in zip file) (blood_18.png, from 720_massacre_std.png)
+     Creator: knittel
+     Source:  https://opengameart.org/content/blood-decals-32-in-zip-file
+     License: CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+     Used in: 18+ floor blood decals (large heavy massacre splat, adults only).
+
+Two CC0 1.0 (public domain) surface textures from Poly Haven are shipped
+and integrated into the 2D renderer as low-alpha, world-anchored material
+overlays. Both files are redistributed unmodified; see also
+assets/textures/README.txt.
+
+  1. Asphalt 02
+     Creator: Rob Tuytel
+     Source:  https://polyhaven.com/a/asphalt_02
+     License: CC0 1.0 Universal (public domain dedication)
+     File:    assets/textures/tex_asphalt_02.jpg (1k diffuse)
+     Used in: js/world.js textureOverlay("asphalt") on rooftop facades.
+
+  2. Metal Plate
+     Creator: Rob Tuytel
+     Source:  https://polyhaven.com/a/metal_plate
+     License: CC0 1.0 Universal (public domain dedication)
+     File:    assets/textures/tex_metal_plate.jpg (1k diffuse)
+     Used in: js/world.js textureOverlay("metal") on roof and deck surfaces.
+
+The 2D build uses no CDN, network font, runtime script library or
+uncredited asset, and does not load the 3D character model. The 3D build loads one optional runtime library from a
+CDN when online (PlayCanvas Engine, see below) and falls back to its own
+built-in WebGL renderer when offline, blocked or opened from file://, so
+the whole game still runs offline after extraction.
+
+RUNTIME LIBRARIES
+-----------------
+3D build (optional, loaded from CDN, not bundled):
+  - PlayCanvas Engine 1.77.0 - https://cdn.jsdelivr.net/npm/playcanvas@1.77.0/build/playcanvas.min.js
+    Creator: PlayCanvas Ltd. and contributors (MIT License)
+    Source:  https://github.com/playcanvas/engine
+    Used in: js/game3d.js engine layer (WebGL2 graphics device and context,
+             canvas ownership, hardware-accelerated context request). The
+             game shader, vertex buffers and gameplay are project-original.
+             If the CDN is blocked or offline, the built-in raw WebGL2
+             renderer takes over. Babylon.js was removed from this release.
+
+Otherwise the runtime uses only browser standards: HTML5 Canvas 2D, raw
+WebGL2 (WebGL1 last-resort fallback), WebAudio, HTMLAudioElement for the
+CC0 music/SFX samples and the menu accept sample, Web Storage and the
+standard DOM. No frameworks or third-party scripts are bundled.
+
+TOOLING USED TO PRODUCE THIS BUILD (not distributed, not required)
+-------------------------------------------------------------------
+  - Python 3 + Pillow (asset generation - tools/gen_assets.py)
+  - Node.js (registry dumps in tools/build_manifest.py, dev-time only)
+  - Playwright + Chromium (headless verification - tests/test_browser.py)
+  - FFmpeg (one-time WAV to Ogg Vorbis conversion of the section music
+    tracks and SFX samples, and the MP3 fallback copies of the tracks)
+  None of these are needed to play the game: only Python 3.9+ for the
+  optional launcher, or none at all if you open index.html directly.
+
+VERIFICATION
+------------
+See TEST_REPORT.md for the executed test matrix, and data/errors.json for
+the historical found-and-fixed defect registry (all entries were real,
+reproduced, fixed, and re-tested during development).
